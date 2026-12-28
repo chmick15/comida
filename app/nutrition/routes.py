@@ -69,15 +69,22 @@ def read_profile(connection=Depends(get_db)):
 @router.put("/profile")
 def update_profile(payload: ProfileIn, connection=Depends(get_db)):
     validate_date(payload.birth_date, "birth_date")
+    if payload.age_years is not None and payload.birth_date:
+        birth = date.fromisoformat(payload.birth_date)
+        today = date.today()
+        calculated_age = today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
+        if calculated_age != payload.age_years:
+            raise HTTPException(status_code=422, detail="L’âge et la date de naissance sont incohérents")
     with connection:
         connection.execute(
             """
-            UPDATE profile SET first_name = ?, birth_date = ?, sex = ?, height_cm = ?,
+            UPDATE profile SET first_name = ?, birth_date = ?, age_years = ?, sex = ?, height_cm = ?,
               weight_kg = ?, general_preferences = ?, updated_at = CURRENT_TIMESTAMP WHERE id = 1
             """,
             (
                 payload.first_name,
                 payload.birth_date,
+                payload.age_years,
                 payload.sex,
                 payload.height_cm,
                 payload.weight_kg,

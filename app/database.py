@@ -14,12 +14,21 @@ def connect(path: Path) -> sqlite3.Connection:
     return connection
 
 
+def ensure_column(connection: sqlite3.Connection, table: str, column: str, definition: str) -> None:
+    columns = {row["name"] for row in connection.execute(f"PRAGMA table_info({table})")}
+    if column not in columns:
+        connection.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+
+
 def init_db(path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     connection = connect(path)
     try:
         connection.execute("PRAGMA journal_mode = WAL")
         connection.executescript(SCHEMA_PATH.read_text())
+        ensure_column(connection, "profile", "age_years", "INTEGER")
+        ensure_column(connection, "sport_settings", "progression_increment_kg", "REAL")
+        ensure_column(connection, "sport_equipment", "assembly_kinds", "TEXT NOT NULL DEFAULT '[]'")
         connection.execute("INSERT OR IGNORE INTO profile (id) VALUES (1)")
         connection.execute("INSERT OR IGNORE INTO nutrition_settings (id) VALUES (1)")
         connection.execute("INSERT OR IGNORE INTO sport_settings (id) VALUES (1)")

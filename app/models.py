@@ -22,6 +22,7 @@ class ComidaModel(BaseModel):
 class ProfileIn(ComidaModel):
     first_name: str | None = None
     birth_date: str | None = None
+    age_years: int | None = Field(default=None, ge=0, le=120)
     sex: Literal["female", "male", "other"] | None = None
     height_cm: float | None = Field(default=None, gt=0)
     weight_kg: float | None = Field(default=None, gt=0)
@@ -175,6 +176,7 @@ class EquipmentIn(ComidaModel):
     unit_weight_kg: float | None = Field(default=None, ge=0)
     quantity: int = Field(default=1, gt=0)
     notes: str | None = None
+    assembly_kinds: list[str] = []
 
 
 class ExerciseIn(ComidaModel):

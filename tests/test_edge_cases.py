@@ -121,6 +121,38 @@ def test_stock_value_and_unit_prices(client):
     assert client.get("/api/prices").json()[0]["price_per_kg_or_l"] == 5
 
 
+def test_modular_disc_kit_uses_known_disc_weight(client):
+    client.put("/api/sport/settings", json={"total_kit_kg": 20})
+    for weight in (1.25, 1.5, 2):
+        response = client.post(
+            "/api/equipment",
+            json={
+                "name": f"Disques {weight} kg",
+                "kind": "plate",
+                "unit_weight_kg": weight,
+                "quantity": 4,
+                "assembly_kinds": ["barbell", "dumbbell", "kettlebell"],
+            },
+        )
+        assert response.status_code == 201, response.text
+    summary = client.get("/api/equipment").json()["summary"]
+    assert summary["recorded_total_kg"] == 19
+    assert summary["max_load_by_kind"]["dumbbell"] == 19
+    exercises = client.get("/api/exercises").json()
+    dumbbell = next(exercise for exercise in exercises if exercise["external_id"] == "Dumbbell_Bicep_Curl")
+    workout = client.post("/api/workouts", json={}).json()
+    allowed = client.post(
+        f"/api/workouts/{workout['id']}/sets",
+        json={"exercise_id": dumbbell["id"], "set_number": 1, "actual_reps": 10, "weight_kg": 19},
+    )
+    assert allowed.status_code == 201, allowed.text
+    refused = client.post(
+        f"/api/workouts/{workout['id']}/sets",
+        json={"exercise_id": dumbbell["id"], "set_number": 2, "actual_reps": 10, "weight_kg": 19.5},
+    )
+    assert refused.status_code == 409
+
+
 def test_equipment_total_cannot_exceed_declared_kit(client):
     client.put("/api/sport/settings", json={"total_kit_kg": 20})
     response = client.post("/api/equipment", json={"name": "Trop", "kind": "dumbbell", "unit_weight_kg": 21, "quantity": 1})

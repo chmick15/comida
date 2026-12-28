@@ -42,7 +42,7 @@ app/
 
 Les tables `profile`, `nutrition_settings` et `sport_settings` contiennent les réglages. Les tables Nutrition sont préfixées par leur domaine fonctionnel : `foods`, `recipes`, `recipe_ingredients`, `recipe_history`, `inventory_lots`, `stock_movements`, `menu_*`, `prices`, `shopping_checks` et `batch_*`.
 
-Les tables Sport sont `sport_equipment`, `exercises`, `exercise_media`, `programs`, `program_days`, `program_exercises`, `workouts`, `workout_sets`, `body_metrics` et `body_photos`.
+Les tables Sport sont `sport_equipment` (avec `assembly_kinds` pour les éléments assemblables), `exercises`, `exercise_media`, `programs`, `program_days`, `program_exercises`, `workouts`, `workout_sets`, `body_metrics` et `body_photos`.
 
 Les tables transverses sont `sources`, `app_meta` et `backups`. Les clés étrangères et les contraintes `CHECK` protègent les unités, statuts, quantités et plages de valeurs.
 
