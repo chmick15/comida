@@ -10,6 +10,7 @@
 - Les instructions initiales sont en anglais. Les niveaux peuvent différer entre Free Exercise DB et Open Exercise Illustrations ; le seed conserve un statut partiel.
 - Les besoins caloriques et macronutriments sont des estimations. Mifflin-St Jeor ne s'applique pas au sexe « other » sans cible manuelle.
 - Les conversions d'unités sont limitées aux familles masse, volume et unités identiques.
+- Les accessoires non pesés sont exclus du total et des charges calculées ; seules les charges démontrables à partir des éléments renseignés sont proposées.
 - Les prix sont saisis manuellement avec source, format et date. Aucun prix inconnu n'est remplacé par une estimation silencieuse.
 - Les programmes ne garantissent pas un résultat physique à une date donnée.
 

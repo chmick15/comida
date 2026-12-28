@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS profile (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   first_name TEXT,
   birth_date TEXT,
+  age_years INTEGER CHECK (age_years IS NULL OR age_years BETWEEN 0 AND 120),
   sex TEXT CHECK (sex IS NULL OR sex IN ('female', 'male', 'other')),
   height_cm REAL CHECK (height_cm IS NULL OR height_cm > 0),
   weight_kg REAL CHECK (weight_kg IS NULL OR weight_kg > 0),
@@ -210,7 +211,8 @@ CREATE TABLE IF NOT EXISTS sport_equipment (
   kind TEXT NOT NULL CHECK (kind IN ('barbell', 'dumbbell', 'kettlebell', 'plate', 'pull-up-bar', 'bodyweight')),
   unit_weight_kg REAL CHECK (unit_weight_kg IS NULL OR unit_weight_kg >= 0),
   quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity > 0),
-  notes TEXT
+  notes TEXT,
+  assembly_kinds TEXT NOT NULL DEFAULT '[]'
 );
 
 CREATE TABLE IF NOT EXISTS exercises (

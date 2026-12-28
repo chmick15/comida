@@ -33,7 +33,7 @@ def calculate_needs(profile: dict, settings: dict, today: date | None = None) ->
         calories = float(manual_calories)
     else:
         required = {
-            "date de naissance": profile.get("birth_date"),
+            "âge ou date de naissance": profile.get("age_years") if profile.get("age_years") is not None else profile.get("birth_date"),
             "sexe": profile.get("sex"),
             "taille": profile.get("height_cm"),
             "poids": profile.get("weight_kg"),
@@ -41,8 +41,10 @@ def calculate_needs(profile: dict, settings: dict, today: date | None = None) ->
         }
         missing = [label for label, value in required.items() if value is None]
         if not missing:
-            birth = date.fromisoformat(profile["birth_date"])
-            age = today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
+            age = profile.get("age_years")
+            if age is None:
+                birth = date.fromisoformat(profile["birth_date"])
+                age = today.year - birth.year - ((today.month, today.day) < (birth.month, birth.day))
             base = 10 * profile["weight_kg"] + 6.25 * profile["height_cm"] - 5 * age
             if profile["sex"] == "male":
                 bmr = base + 5
@@ -377,6 +379,7 @@ def batch_cook_selection(recipes: list[dict], available_minutes: int) -> dict:
 def equipment_summary(rows: list[dict], total_kit_kg: float) -> dict:
     configured = set()
     max_load = {}
+    assembly_load = {}
     recorded_total = 0.0
     for row in rows:
         kind = row["kind"]
@@ -384,13 +387,25 @@ def equipment_summary(rows: list[dict], total_kit_kg: float) -> dict:
         weight = (row["unit_weight_kg"] or 0) * row["quantity"]
         recorded_total += weight
         max_load[kind] = max_load.get(kind, 0) + weight
+        assemblies = row.get("assembly_kinds") or []
+        if isinstance(assemblies, str):
+            assemblies = json.loads(assemblies or "[]")
+        for assembly in assemblies:
+            if assembly not in {"barbell", "dumbbell", "kettlebell"}:
+                continue
+            configured.add(assembly)
+            assembly_load[assembly] = assembly_load.get(assembly, 0) + weight
+    for kind, weight in assembly_load.items():
+        max_load[kind] = max(max_load.get(kind, 0), weight)
     return {
         "configured_kinds": sorted(configured),
         "max_load_by_kind": max_load,
+        "assembly_load_by_kind": assembly_load,
         "recorded_total_kg": round(recorded_total, 3),
         "declared_total_kit_kg": total_kit_kg,
         "configuration_complete": recorded_total > 0 or "bodyweight" in configured or "pull-up-bar" in configured,
         "exceeds_declared_total": recorded_total > total_kit_kg,
+        "load_basis": "éléments renseignés uniquement ; accessoires non pesés exclus",
     }
 
 

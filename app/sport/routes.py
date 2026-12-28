@@ -69,11 +69,19 @@ def update_sport_settings(payload: SportSettingsIn, connection=Depends(get_db)):
 
 @router.get("/equipment")
 def list_equipment(connection=Depends(get_db)):
-    return {"items": [dict(row) for row in connection.execute("SELECT * FROM sport_equipment ORDER BY kind, name")], "summary": get_equipment_summary(connection)}
+    items = []
+    for row in connection.execute("SELECT * FROM sport_equipment ORDER BY kind, name"):
+        item = dict(row)
+        item["assembly_kinds"] = json.loads(item["assembly_kinds"] or "[]")
+        items.append(item)
+    return {"items": items, "summary": get_equipment_summary(connection)}
 
 
 @router.post("/equipment", status_code=201)
 def create_equipment(payload: EquipmentIn, connection=Depends(get_db)):
+    allowed_assemblies = {"barbell", "dumbbell", "kettlebell"}
+    if not set(payload.assembly_kinds).issubset(allowed_assemblies):
+        raise HTTPException(status_code=422, detail="Type d’assemblage invalide")
     settings = get_sport_settings(connection)
     current = get_equipment_summary(connection)
     added_weight = (payload.unit_weight_kg or 0) * payload.quantity
@@ -81,8 +89,8 @@ def create_equipment(payload: EquipmentIn, connection=Depends(get_db)):
         raise HTTPException(status_code=409, detail="Le total du matériel dépasserait le kit déclaré")
     with connection:
         cursor = connection.execute(
-            "INSERT INTO sport_equipment (name, kind, unit_weight_kg, quantity, notes) VALUES (?, ?, ?, ?, ?)",
-            (payload.name, payload.kind, payload.unit_weight_kg, payload.quantity, payload.notes),
+            "INSERT INTO sport_equipment (name, kind, unit_weight_kg, quantity, notes, assembly_kinds) VALUES (?, ?, ?, ?, ?, ?)",
+            (payload.name, payload.kind, payload.unit_weight_kg, payload.quantity, payload.notes, json.dumps(payload.assembly_kinds)),
         )
     return require_row(connection.execute("SELECT * FROM sport_equipment WHERE id = ?", (cursor.lastrowid,)).fetchone())
 

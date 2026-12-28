@@ -8,14 +8,16 @@ node --check app/static/app.js
 pytest
 ```
 
-Dernière exécution dans le sandbox : **21 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` avec Uvicorn (page, API et assets) et la construction d'un wheel Python contenant les 37 médias sans le dossier `data/`.
+Dernière exécution dans le sandbox : **24 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` avec Uvicorn (page, API et assets) et la construction d'un wheel Python contenant les 37 médias sans le dossier `data/`.
 
 Un avertissement de dépréciation concerne l'utilisation de `httpx` par `starlette.testclient`. Il ne correspond pas à un échec fonctionnel.
 
 ## Couverture
 
 - conversion des unités et interdiction des conversions impossibles ;
-- Mifflin-St Jeor, macronutriments et données manquantes ;
+- Mifflin-St Jeor avec âge direct ou date de naissance, macronutriments et données manquantes ;
+- kit modulaire avec disques assemblables et accessoires non pesés exclus ;
+- migration d’une base existante sans perte de données ;
 - arrondi déterministe des macros ;
 - création et modification des aliments, recettes et sources ;
 - recalcul des portions et nutriments ;

@@ -39,6 +39,25 @@ def test_mifflin_st_jeor_and_macros():
     assert result["status"] == "estimated"
 
 
+def test_age_can_be_entered_without_birth_date():
+    profile = {"age_years": 33, "sex": "male", "height_cm": 185, "weight_kg": 72}
+    settings = {
+        "activity_factor": 1.2,
+        "goal": "maintain",
+        "calorie_adjustment_pct": None,
+        "manual_calories": None,
+        "protein_pct": 25,
+        "carbs_pct": 45,
+        "fat_pct": 30,
+        "manual_protein_g": None,
+        "manual_carbs_g": None,
+        "manual_fat_g": None,
+    }
+    result = calculate_needs(profile, settings, date(2026, 12, 28))
+    assert result["bmr"] == 1716
+    assert result["calories"] == 2060
+
+
 def test_needs_are_unavailable_without_required_profile():
     result = calculate_needs({}, {})
     assert result["status"] == "unavailable"

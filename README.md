@@ -10,13 +10,13 @@ La base de production ne contient pas de recettes, de prix ou de nutriments fict
 
 ## Fonctionnalités implémentées
 
-- Profil commun, besoins estimés par Mifflin-St Jeor et macronutriments configurables.
+- Profil commun avec âge direct ou date de naissance, besoins estimés par Mifflin-St Jeor et macronutriments configurables.
 - Aliments, recettes, sources, adaptations, portions, historique et calculs nutritionnels.
 - Stocks par emplacement, lots, péremptions, mouvements, déduction FIFO et valeur du stock restant.
 - Menus hebdomadaires avec quatre modes, exclusions alimentaires, budget, stocks et péremptions.
 - Courses déduites des stocks, formats, prix sourcés, alternatives et distinction dépense/coût consommé.
 - Batch cooking avec optimisation déterministe du temps et des ingrédients communs.
-- Bibliothèque d'exercices, médias locaux avec licence, programmes Full Body ou Upper/Lower.
+- Bibliothèque d'exercices, médias locaux avec licence, kit modulaire avec disques assemblables et programmes Full Body ou Upper/Lower.
 - Séance interactive mobile, séries, charges, RPE, qualité, repos et interruption/reprise.
 - Historique, volume, répétitions, progression rule-based et suivi physique facultatif.
 - Sauvegardes quotidiennes locales, vérification SHA-256 et restauration contrôlée.
@@ -115,7 +115,7 @@ node --check app/static/app.js
 pytest
 ```
 
-Résultat de la dernière exécution dans le sandbox : **21 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` et la validation du wheel Python (37 médias inclus, données locales exclues). Un avertissement de dépréciation du client de test Starlette reste affiché ; il ne masque pas d'échec.
+Résultat de la dernière exécution dans le sandbox : **24 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` et la validation du wheel Python (37 médias inclus, données locales exclues). Un avertissement de dépréciation du client de test Starlette reste affiché ; il ne masque pas d'échec.
 
 Les tests couvrent les calculs, les API, les stocks, les menus, les courses, les programmes, les séances, le matériel, la persistance, les sauvegardes, la corruption et la restauration. Voir [docs/TESTING.md](docs/TESTING.md).
 
