@@ -54,6 +54,15 @@ def validate_date(value: str | None, field: str) -> str | None:
         raise HTTPException(status_code=422, detail=f"{field} doit être une date ISO") from error
 
 
+def validate_food(payload: FoodIn) -> None:
+    if payload.excluded and not payload.exclusion_reason:
+        raise HTTPException(status_code=422, detail="La raison de l’exclusion est requise")
+    try:
+        payload.validate_image()
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+
+
 def get_profile(connection: sqlite3.Connection) -> dict:
     return require_row(connection.execute("SELECT * FROM profile WHERE id = 1").fetchone())
 
@@ -146,15 +155,15 @@ def list_foods(connection=Depends(get_db)):
 
 @router.post("/foods", status_code=201)
 def create_food(payload: FoodIn, connection=Depends(get_db)):
-    if payload.excluded and not payload.exclusion_reason:
-        raise HTTPException(status_code=422, detail="La raison de l’exclusion est requise")
+    validate_food(payload)
     with connection:
         cursor = connection.execute(
             """
             INSERT INTO foods
               (name, category, unit, excluded, exclusion_reason, calories_kcal, protein_g,
-               carbs_g, fat_g, nutrient_basis_qty, nutrient_basis_unit, source_id, status, notes)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+               carbs_g, fat_g, nutrient_basis_qty, nutrient_basis_unit, source_id, status, notes,
+               image_url, image_source_url, image_license, image_consulted_on, image_status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 payload.name,
@@ -171,6 +180,11 @@ def create_food(payload: FoodIn, connection=Depends(get_db)):
                 payload.source_id,
                 payload.status,
                 payload.notes,
+                payload.image_url,
+                payload.image_source_url,
+                payload.image_license,
+                payload.image_consulted_on,
+                payload.image_status,
             ),
         )
         food_id = cursor.lastrowid
@@ -180,14 +194,14 @@ def create_food(payload: FoodIn, connection=Depends(get_db)):
 @router.put("/foods/{food_id}")
 def update_food(food_id: int, payload: FoodIn, connection=Depends(get_db)):
     require_row(connection.execute("SELECT * FROM foods WHERE id = ?", (food_id,)).fetchone())
-    if payload.excluded and not payload.exclusion_reason:
-        raise HTTPException(status_code=422, detail="La raison de l’exclusion est requise")
+    validate_food(payload)
     with connection:
         connection.execute(
             """
             UPDATE foods SET name = ?, category = ?, unit = ?, excluded = ?, exclusion_reason = ?,
               calories_kcal = ?, protein_g = ?, carbs_g = ?, fat_g = ?, nutrient_basis_qty = ?,
-              nutrient_basis_unit = ?, source_id = ?, status = ?, notes = ?
+              nutrient_basis_unit = ?, source_id = ?, status = ?, notes = ?, image_url = ?,
+              image_source_url = ?, image_license = ?, image_consulted_on = ?, image_status = ?
             WHERE id = ?
             """,
             (
@@ -205,6 +219,11 @@ def update_food(food_id: int, payload: FoodIn, connection=Depends(get_db)):
                 payload.source_id,
                 payload.status,
                 payload.notes,
+                payload.image_url,
+                payload.image_source_url,
+                payload.image_license,
+                payload.image_consulted_on,
+                payload.image_status,
                 food_id,
             ),
         )

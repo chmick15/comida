@@ -33,6 +33,7 @@ app/
 ├── database.py         connexions, schéma et initialisation
 ├── content_seed.py     imports additifs et idempotents du contenu
 ├── mercadona_import.py import local CSV/JSON des prix, sans appel réseau
+├── terminal_entry.py   validation et écriture des saisies terminal
 ├── schema.sql          tables et contraintes
 ├── models.py           validation Pydantic
 ├── domain.py           calculs et algorithmes déterministes
@@ -52,7 +53,9 @@ Les tables `profile`, `nutrition_settings` et `sport_settings` contiennent les r
 
 Les tables Sport sont `sport_equipment` (avec `assembly_kinds` pour les éléments assemblables), `exercises`, `exercise_media`, `programs`, `program_days`, `program_exercises`, `workouts`, `workout_sets`, `body_metrics` et `body_photos`.
 
-Les tables transverses sont `sources`, `app_meta` et `backups`. Les clés étrangères et les contraintes `CHECK` protègent les unités, statuts, quantités et plages de valeurs.
+Les tables transverses sont `sources`, `app_meta` et `backups`. Les clés étrangères et les contraintes `CHECK` protègent les unités, statuts, quantités et plages de valeurs. Les champs `image_*` de `foods` conservent l’URL, la source, la licence, la date et le statut d’une image sans téléchargement automatique.
+
+Le script `scripts/terminal_entry.py` utilise les mêmes validations que les API pour les produits, prix et recettes. Les imports JSON de recettes sont validés avant une transaction unique et refusent les ingrédients exclus.
 
 ## Calculs
 

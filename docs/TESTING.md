@@ -8,7 +8,7 @@ node --check app/static/app.js
 pytest
 ```
 
-Dernière exécution dans le sandbox : **32 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` avec Uvicorn (page, API, import local CSV/JSON, 3 recettes, programme de 36 jours et GIF) et la construction d'un wheel Python contenant les 45 médias dont 8 GIF, les seeds JSON, le module d'import et sans le dossier `data/`.
+Dernière exécution dans le sandbox : **39 tests réussis**, plus des smoke tests réels du script terminal pour la saisie d’un produit avec prix/image et l’import JSON d’une recette. Les smoke tests HTTP et du wheel Python ont également été exécutés ; le wheel récent inclut `terminal_entry.py` et exclut `data/`.
 
 Un avertissement de dépréciation concerne l'utilisation de `httpx` par `starlette.testclient`. Il ne correspond pas à un échec fonctionnel.
 
@@ -26,6 +26,7 @@ Un avertissement de dépréciation concerne l'utilisation de `httpx` par `starle
 - génération des menus avec budget, stocks et péremptions ;
 - courses, prix et batch cooking ;
 - import local CSV/JSON Mercadona : alias, validation atomique, unités, doublons, fichiers invalides et totaux de courses ;
+- saisie terminal : produit non confirmé sans prix, prix et image persistés, doublons, unités incompatibles, recettes sourcées, exclusions et rollback d’un lot JSON ;
 - bibliothèque de 24 exercices et 45 médias dont 8 GIF CC0 ;
 - 3 recettes sourcées avec adaptations, absence de nutriments/prix inventés et falafel exclu pour étiquettes non vérifiées ;
 - programme de départ de 12 semaines, GIF obligatoires, charges externes `null` et progression avec semaine de récupération ;

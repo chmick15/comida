@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Literal
 from urllib.parse import urlparse
 
@@ -8,7 +9,7 @@ Unit = Literal["g", "kg", "ml", "l", "unit"]
 
 
 class ComidaModel(BaseModel):
-    @field_validator("source_url", "url", check_fields=False)
+    @field_validator("source_url", "url", "image_url", "image_source_url", check_fields=False)
     @classmethod
     def validate_http_url(cls, value: str | None) -> str | None:
         if value is None:
@@ -77,6 +78,28 @@ class FoodIn(ComidaModel):
     source_id: int | None = None
     status: Status = "unverified"
     notes: str | None = None
+    image_url: str | None = None
+    image_source_url: str | None = None
+    image_license: str | None = None
+    image_consulted_on: str | None = None
+    image_status: Status | None = None
+
+    def validate_image(self) -> None:
+        image_fields = (self.image_source_url, self.image_license, self.image_consulted_on, self.image_status)
+        if not self.image_url:
+            if any(value is not None for value in image_fields):
+                raise ValueError("Une URL image est requise avec les autres informations image")
+            return
+        if not self.image_consulted_on:
+            raise ValueError("La date de consultation de l’image est requise")
+        try:
+            date.fromisoformat(self.image_consulted_on)
+        except ValueError as error:
+            raise ValueError("image_consulted_on doit être une date ISO") from error
+        if self.image_status is None:
+            self.image_status = "unverified"
+        if self.image_status in {"verified", "partial"} and not self.image_license:
+            raise ValueError("La licence de l’image est requise pour un statut verified ou partial")
 
 
 class IngredientIn(ComidaModel):

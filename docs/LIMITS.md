@@ -2,8 +2,8 @@
 
 ## Fonctionnel
 
-- Les recettes, les prix et les nutriments de production ne sont pas préremplis avec des données fictives. Trois recettes de départ sont disponibles avec source, date et adaptations ; leurs nutriments et prix restent incomplets tant que les données correspondantes ne sont pas renseignées.
-- Mercadona refuse l'accès automatisé à la page fournie. Cookpad, CestaChef et Lavender & Macarons ne sont pas importés automatiquement. La saisie manuelle avec source et date, ou l’import local CSV/JSON documenté dans [MERCADONA_IMPORT.md](MERCADONA_IMPORT.md), est le chemin prévu. Aucune API non officielle ou service de scraping n'est intégré.
+- Les recettes, les prix et les nutriments de production ne sont pas préremplis avec des données fictives. Trois recettes de départ sont disponibles avec source, date et adaptations ; leurs nutriments et prix restent incomplets tant que les données correspondantes ne sont pas renseignées. Les 100+ recettes demandées ne sont pas encore incluses.
+- Mercadona refuse l'accès automatisé à la page fournie. Cookpad, CestaChef et Lavender & Macarons ne sont pas importés automatiquement. La saisie manuelle avec source et date, le script terminal ou l’import local CSV/JSON documenté dans [MERCADONA_IMPORT.md](MERCADONA_IMPORT.md) sont les chemins prévus. Aucune API non officielle ou service de scraping n'est intégré.
 - Le falafel CestaChef n'est pas inclus car les étiquettes du houmous et du pain pita ne sont pas vérifiées pour l'exclusion du lait de vache.
 - La bibliothèque contient 24 exercices et ne constitue pas une bibliothèque exhaustive. Seuls 8 exercices ont un GIF CC0 ; les 16 autres n'ont pas d'animation et sont exclus du programme de départ.
 - Les médias initiaux sont des images WebP fixes et 8 GIF CC0. Aucune vidéo n'est incluse.
@@ -33,3 +33,4 @@
 - Validation des URL HTTP(S), des unités, des charges et des chemins de fichiers.
 - Photos et médias utilisateur stockés localement avec taille et type limités.
 - Aucune notification, aucun export utilisateur et aucune IA.
+- Le script terminal conserve les URL d’images avec leur statut, mais ne les télécharge pas et ne les affiche pas si leur licence n’est pas validée.

@@ -15,6 +15,8 @@ Contrôles documentaires effectués le 28 décembre 2026. Chaque enregistrement 
 - Le falafel CestaChef n'est pas retenu : les étiquettes du houmous et du pain pita ne sont pas vérifiées pour l'exclusion du lait de vache.
 - Cookpad, CestaChef et Lavender & Macarons ne sont pas importés automatiquement. Les prix doivent comporter un produit précis, un format, une source, une date et un statut. À défaut : « prix inconnu » ou « estimé ».
 - L’import local CSV/JSON des prix Mercadona est disponible dans `Nutrition > Courses`, sans appel réseau. Voir [docs/MERCADONA_IMPORT.md](MERCADONA_IMPORT.md). L’API non officielle et les services de scraping ne sont pas utilisés.
+- Le script terminal local (`docs/TERMINAL_ENTRY.md`) ne consulte aucune page : l’utilisateur confirme lui-même l’existence des produits et saisit les recettes avec leur URL et leur date. Les 100+ recettes ne sont pas incluses et ne doivent pas être présentées comme vérifiées avant cette saisie.
+- Les URL d’images saisies via le terminal sont conservées avec leur source, leur licence et leur statut. Elles ne sont pas téléchargées automatiquement ; une licence est requise pour les statuts `verified` ou `partial`.
 
 ## Exercices et médias
 
