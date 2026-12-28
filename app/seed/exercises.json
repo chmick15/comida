@@ -1,0 +1,1084 @@
+{
+  "consulted_on": "2026-12-28",
+  "text_source": "https://github.com/yuhonas/free-exercise-db",
+  "text_license": "Unlicense",
+  "media_source": "https://github.com/hitmanrepo/open-exercise-illustrations",
+  "media_license": "CC0-1.0",
+  "exercises": [
+    {
+      "external_id": "Bodyweight_Squat",
+      "name": "Bodyweight Squat",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "instructions": [
+        "Stand with your feet shoulder width apart. You can place your hands behind your head. This will be your starting position.",
+        "Begin the movement by flexing your knees and hips, sitting back with your hips.",
+        "Continue down to full depth if you are able,and quickly reverse the motion until you return to the starting position. As you squat, keep your head and chest up and push your knees out."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Bodyweight_Squat/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/bodyweight-squat/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Bodyweight_Squat/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/bodyweight-squat/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Pushups",
+      "name": "Pushups",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "chest"
+      ],
+      "secondary_muscles": [
+        "shoulders",
+        "triceps"
+      ],
+      "instructions": [
+        "Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.",
+        "Next, lower yourself downward until your chest almost touches the floor as you inhale.",
+        "Now breathe out and press your upper body back up to the starting position while squeezing your chest.",
+        "After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Pushups/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/push-up/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Pushups/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/push-up/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Plank",
+      "name": "Plank",
+      "force": "static",
+      "level": "beginner",
+      "mechanic": "isolation",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "secondary_muscles": [],
+      "instructions": [
+        "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
+        "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Plank/hold.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/plank/hold.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Dead_Bug",
+      "name": "Dead Bug",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "secondary_muscles": [],
+      "instructions": [
+        "Begin lying on your back with your hands extended above you toward the ceiling.",
+        "Bring your feet, knees, and hips up to 90 degrees.",
+        "Exhale hard to bring your ribcage down and flatten your back onto the floor, rotating your pelvis up and squeezing your glutes. Hold this position throughout the movement. This will be your starting position.",
+        "Initiate the exercise by extending one leg, straightening the knee and hip to bring the leg just above the ground.",
+        "Maintain the position of your lumbar and pelvis as you perform the movement, as your back is going to want to arch.",
+        "Stay tight and return the working leg to the starting position.",
+        "Repeat on the opposite side, alternating until the set is complete."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Dead_Bug/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/dead-bug/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Dead_Bug/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/dead-bug/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Single_Leg_Glute_Bridge",
+      "name": "Single Leg Glute Bridge",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "isolation",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "instructions": [
+        "Lay on the floor with your feet flat and knees bent.",
+        "Raise one leg off of the ground, pulling the knee to your chest. This will be your starting position.",
+        "Execute the movement by driving through the heel, extending your hip upward and raising your glutes off of the ground.",
+        "Extend as far as possible, pause and then return to the starting position."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Single_Leg_Glute_Bridge/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/single-leg-glute-bridge/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Single_Leg_Glute_Bridge/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/single-leg-glute-bridge/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Crunches",
+      "name": "Crunches",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "isolation",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "secondary_muscles": [],
+      "instructions": [
+        "Lie flat on your back with your feet flat on the ground, or resting on a bench with your knees bent at a 90 degree angle. If you are resting your feet on a bench, place them three to four inches apart and point your toes inward so they touch.",
+        "Now place your hands lightly on either side of your head keeping your elbows in. Tip: Don't lock your fingers behind your head.",
+        "While pushing the small of your back down in the floor to better isolate your abdominal muscles, begin to roll your shoulders off the floor.",
+        "Continue to push down as hard as you can with your lower back as you contract your abdominals and exhale. Your shoulders should come up off the floor only about four inches, and your lower back should remain on the floor. At the top of the movement, contract your abdominals hard and keep the contraction for a second. Tip: Focus on slow, controlled movement - don't cheat yourself by using momentum.",
+        "After the one second contraction, begin to come down slowly again to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Crunches/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/crunches/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Crunches/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/crunches/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Reverse_Crunch",
+      "name": "Reverse Crunch",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "isolation",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "abdominals"
+      ],
+      "secondary_muscles": [],
+      "instructions": [
+        "Lie down on the floor with your legs fully extended and arms to the side of your torso with the palms on the floor. Your arms should be stationary for the entire exercise.",
+        "Move your legs up so that your thighs are perpendicular to the floor and feet are together and parallel to the floor. This is the starting position.",
+        "While inhaling, move your legs towards the torso as you roll your pelvis backwards and you raise your hips off the floor. At the end of this movement your knees will be touching your chest.",
+        "Hold the contraction for a second and move your legs back to the starting position while exhaling.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Reverse_Crunch/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/reverse-crunch/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Reverse_Crunch/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/reverse-crunch/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Dumbbell_Lunges",
+      "name": "Dumbbell Lunges",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "instructions": [
+        "Stand with your torso upright holding two dumbbells in your hands by your sides. This will be your starting position.",
+        "Step forward with your right leg around 2 feet or so from the foot being left stationary behind and lower your upper body down, while keeping the torso upright and maintaining balance. Inhale as you go down. Note: As in the other exercises, do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint. Make sure that you keep your front shin perpendicular to the ground.",
+        "Using mainly the heel of your foot, push up and go back to the starting position as you exhale.",
+        "Repeat the movement for the recommended amount of repetitions and then perform with the left leg."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Dumbbell_Lunges/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/dumbbell-lunge/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Dumbbell_Lunges/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/dumbbell-lunge/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Dumbbell_Floor_Press",
+      "name": "Dumbbell Floor Press",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "triceps"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "shoulders"
+      ],
+      "instructions": [
+        "Lay on the floor holding dumbbells in your hands. Your knees can be bent. Begin with the weights fully extended above you.",
+        "Lower the weights until your upper arm comes in contact with the floor. You can tuck your elbows to emphasize triceps size and strength, or to focus on your chest angle your arms to the side.",
+        "Pause at the bottom, and then bring the weight together at the top by extending through the elbows."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "powerlifting",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Dumbbell_Floor_Press/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/dumbbell-floor-press/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Dumbbell_Floor_Press/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/dumbbell-floor-press/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Dumbbell_Bicep_Curl",
+      "name": "Dumbbell Bicep Curl",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "isolation",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "biceps"
+      ],
+      "secondary_muscles": [
+        "forearms"
+      ],
+      "instructions": [
+        "Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.",
+        "Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.",
+        "Then, inhale and slowly begin to lower the dumbbells back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Dumbbell_Bicep_Curl/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/biceps-curl/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Dumbbell_Bicep_Curl/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/biceps-curl/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Side_Lateral_Raise",
+      "name": "Side Lateral Raise",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "isolation",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [],
+      "instructions": [
+        "Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.",
+        "While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.",
+        "Lower the dumbbells back down slowly to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Side_Lateral_Raise/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/lateral-raises/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Side_Lateral_Raise/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/lateral-raises/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Dumbbell_Shoulder_Press",
+      "name": "Dumbbell Shoulder Press",
+      "force": "push",
+      "level": "intermediate",
+      "mechanic": "compound",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "triceps"
+      ],
+      "instructions": [
+        "While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.",
+        "Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.",
+        "Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.",
+        "Now, exhale and push the dumbbells upward until they touch at the top.",
+        "Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": []
+    },
+    {
+      "external_id": "One-Arm_Dumbbell_Row",
+      "name": "One-Arm Dumbbell Row",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats",
+        "shoulders"
+      ],
+      "instructions": [
+        "Choose a flat bench and place a dumbbell on each side of it.",
+        "Place the right leg on top of the end of the bench, bend your torso forward from the waist until your upper body is parallel to the floor, and place your right hand on the other end of the bench for support.",
+        "Use the left hand to pick up the dumbbell on the floor and hold the weight while keeping your lower back straight. The palm of the hand should be facing your torso. This will be your starting position.",
+        "Pull the resistance straight up to the side of your chest, keeping your upper arm close to your side and keeping the torso stationary. Breathe out as you perform this step. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. Also, make sure that the force is performed with the back muscles and not the arms. Finally, the upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the dumbbell; therefore do not try to pull the dumbbell up using the forearms.",
+        "Lower the resistance straight down to the starting position. Breathe in as you perform this step.",
+        "Repeat the movement for the specified amount of repetitions.",
+        "Switch sides and repeat again with the other arm."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": []
+    },
+    {
+      "external_id": "Bent_Over_Two-Dumbbell_Row",
+      "name": "Bent Over Two-Dumbbell Row",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats",
+        "shoulders"
+      ],
+      "instructions": [
+        "With a dumbbell in each hand (palms facing your torso), bend your knees slightly and bring your torso forward by bending at the waist; as you bend make sure to keep your back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The weights should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+        "While keeping the torso stationary, lift the dumbbells to your side (as you breathe out), keeping the elbows close to the body (do not exert any force with the forearm other than holding the weights). On the top contracted position, squeeze the back muscles and hold for a second.",
+        "Slowly lower the weight again to the starting position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": []
+    },
+    {
+      "external_id": "Romanian_Deadlift",
+      "name": "Romanian Deadlift",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "barbell",
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "lower back"
+      ],
+      "instructions": [
+        "Put a barbell in front of you on the ground and grab it using a pronated (palms facing down) grip that a little wider than shoulder width. Tip: Depending on the weight used, you may need wrist wraps to perform the exercise and also a raised platform in order to allow for better range of motion.",
+        "Bend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.",
+        "Keeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control.",
+        "Once you are standing completely straight up, lower the bar by pushing the hips back, only slightly bending the knees, unlike when squatting. Tip: Take a deep breath at the start of the movement and keep your chest up. Hold your breath as you lower and exhale as you complete the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Romanian_Deadlift/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/romanian-deadlift/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Romanian_Deadlift/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/romanian-deadlift/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Bent_Over_Barbell_Row",
+      "name": "Bent Over Barbell Row",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "barbell",
+      "primary_muscles": [
+        "middle back"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "lats",
+        "shoulders"
+      ],
+      "instructions": [
+        "Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.",
+        "Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.",
+        "Then inhale and slowly lower the barbell back to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Bent_Over_Barbell_Row/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/bent-over-row/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Bent_Over_Barbell_Row/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/bent-over-row/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Barbell_Shoulder_Press",
+      "name": "Barbell Shoulder Press",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "barbell",
+      "primary_muscles": [
+        "shoulders"
+      ],
+      "secondary_muscles": [
+        "chest",
+        "triceps"
+      ],
+      "instructions": [
+        "Sit on a bench with back support in a squat rack. Position a barbell at a height that is just above your head. Grab the barbell with a pronated grip (palms facing forward).",
+        "Once you pick up the barbell with the correct grip width, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.",
+        "Lower the bar down to the shoulders slowly as you inhale.",
+        "Lift the bar back up to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Barbell_Shoulder_Press/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/overhead-press/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Barbell_Shoulder_Press/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/overhead-press/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Goblet_Squat",
+      "name": "Goblet Squat",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings",
+        "shoulders"
+      ],
+      "instructions": [
+        "Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.",
+        "Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.",
+        "At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Goblet_Squat/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/goblet-squat/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Goblet_Squat/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/goblet-squat/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "One-Arm_Kettlebell_Swings",
+      "name": "One-Arm Kettlebell Swings",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "kettlebell",
+      "primary_muscles": [
+        "hamstrings"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "lower back",
+        "shoulders"
+      ],
+      "instructions": [
+        "Stand with feet about shoulder-width apart and place a kettlebell on the floor slightly ahead of you. Hinge at the hips, keep your back neutral, and grasp the handle with one hand.",
+        "Hike the kettlebell back between your legs, then drive through your feet and extend your hips to send it forward. Keep the working arm long and let the bell rise to about chest height without lifting it with your shoulder.",
+        "As the bell falls, hinge at the hips and guide it back between your legs. Repeat with control, then switch hands after the set."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/One-Arm_Kettlebell_Swings/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/kettlebell-swing/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/One-Arm_Kettlebell_Swings/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/kettlebell-swing/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Pullups",
+      "name": "Pullups",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "pull-up-bar",
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "middle back"
+      ],
+      "instructions": [
+        "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+        "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Pullups/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/pull-up/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Pullups/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/pull-up/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Chin-Up",
+      "name": "Chin-Up",
+      "force": "pull",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "pull-up-bar",
+      "primary_muscles": [
+        "lats"
+      ],
+      "secondary_muscles": [
+        "biceps",
+        "forearms",
+        "middle back"
+      ],
+      "instructions": [
+        "Grab the pull-up bar with the palms facing your torso and a grip closer than the shoulder width.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, keep your torso as straight as possible while creating a curvature on your lower back and sticking your chest out. This is your starting position. Tip: Keeping the torso as straight as possible maximizes biceps stimulation while minimizing back involvement.",
+        "As you breathe out, pull your torso up until your head is around the level of the pull-up bar. Concentrate on using the biceps muscles in order to perform the movement. Keep the elbows close to your body. Tip: The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+        "After a second of squeezing the biceps in the contracted position, slowly lower your torso back to the starting position; when your arms are fully extended. Breathe in as you perform this portion of the movement.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Chin-Up/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/chin-up/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Chin-Up/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/chin-up/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Farmers_Walk",
+      "name": "Farmer's Walk",
+      "force": "static",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "dumbbell",
+      "primary_muscles": [
+        "forearms"
+      ],
+      "secondary_muscles": [
+        "abdominals",
+        "glutes",
+        "hamstrings",
+        "lower back",
+        "quadriceps",
+        "traps"
+      ],
+      "instructions": [
+        "There are various implements that can be used for the farmers walk. These can also be performed with heavy dumbbells or short bars if these implements aren't available. Begin by standing between the implements.",
+        "After gripping the handles, lift them up by driving through your heels, keeping your back straight and your head up.",
+        "Walk taking short, quick steps, and don't forget to breathe. Move for a given distance, typically 50-100 feet, as fast as possible."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strongman",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": [
+        {
+          "kind": "image",
+          "path": "media/exercises/Farmers_Walk/start.webp",
+          "frame_order": 0,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/farmers-walk/start.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        },
+        {
+          "kind": "image",
+          "path": "media/exercises/Farmers_Walk/end.webp",
+          "frame_order": 1,
+          "license": "CC0-1.0",
+          "source_url": "https://raw.githubusercontent.com/hitmanrepo/open-exercise-illustrations/main/images/farmers-walk/end.webp",
+          "attribution": "Open Exercise Illustrations, CC0 1.0. Illustrations générées par IA, non relues par un coach.",
+          "status": "partial"
+        }
+      ]
+    },
+    {
+      "external_id": "Bodyweight_Walking_Lunge",
+      "name": "Bodyweight Walking Lunge",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "compound",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "quadriceps"
+      ],
+      "secondary_muscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "instructions": [
+        "Begin standing with your feet shoulder width apart and your hands on your hips.",
+        "Step forward with one leg, flexing the knees to drop your hips. Descend until your rear knee nearly touches the ground. Your posture should remain upright, and your front knee should stay above the front foot.",
+        "Drive through the heel of your lead foot and extend both knees to raise yourself back up.",
+        "Step forward with your rear foot, repeating the lunge on the opposite leg."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": []
+    },
+    {
+      "external_id": "Butt_Lift_Bridge",
+      "name": "Butt Lift (Bridge)",
+      "force": "push",
+      "level": "beginner",
+      "mechanic": "isolation",
+      "equipment": "bodyweight",
+      "primary_muscles": [
+        "glutes"
+      ],
+      "secondary_muscles": [
+        "hamstrings"
+      ],
+      "instructions": [
+        "Lie flat on the floor on your back with the hands by your side and your knees bent. Your feet should be placed around shoulder width. This will be your starting position.",
+        "Pushing mainly with your heels, lift your hips off the floor while keeping your back straight. Breathe out as you perform this part of the motion and hold at the top for a second.",
+        "Slowly go back to the starting position as you breathe in."
+      ],
+      "common_errors": [],
+      "easier_variants": [],
+      "harder_variants": [],
+      "category": "strength",
+      "tempo": null,
+      "rest_seconds": null,
+      "source_key": "exercise_text",
+      "status": "partial",
+      "media": []
+    }
+  ]
+}
