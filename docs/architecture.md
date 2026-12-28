@@ -32,6 +32,7 @@ app/
 ├── factory.py          application, middleware et routage
 ├── database.py         connexions, schéma et initialisation
 ├── content_seed.py     imports additifs et idempotents du contenu
+├── mercadona_import.py import local CSV/JSON des prix, sans appel réseau
 ├── schema.sql          tables et contraintes
 ├── models.py           validation Pydantic
 ├── domain.py           calculs et algorithmes déterministes
@@ -60,6 +61,7 @@ Les tables transverses sont `sources`, `app_meta` et `backups`. Les clés étran
 - Conversion uniquement dans les familles masse, volume ou unité identique.
 - Génération de menu déterministe avec exclusions, budget, stocks, péremptions, favoris et variété.
 - Courses déduites des stocks non périmés et formats de prix.
+- Import local CSV/JSON des prix Mercadona avec validation atomique, compatibilité des unités, traçabilité et déduplication ; aucun appel sortant.
 - Programme Full Body ou Upper/Lower avec exercices compatibles avec le matériel.
 - Programme de départ Full Body de 12 semaines avec progression en séries/répétitions/durée et semaine de récupération ; charges externes non renseignées jusqu'à configuration du kit.
 - Progression seulement après deux séances qualifiantes ; aucune augmentation sans justification. Sans matériel compatible, la charge recommandée est `null` et l'interface demande « à déterminer ».
