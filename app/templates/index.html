@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141618">
+  <title>Comida — Nutrition & Sport</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/dashboard"><span class="brand-mark">C</span><span>Comida<small>Nutrition & Sport</small></span></a>
+      <nav class="side-nav" aria-label="Navigation principale">
+        <a href="#/dashboard" data-nav="dashboard">Tableau de bord</a>
+        <span class="nav-label">Nutrition</span>
+        <a href="#/nutrition" data-nav="nutrition">Vue d’ensemble</a>
+        <a href="#/nutrition/recipes" data-nav="recipes">Recettes</a>
+        <a href="#/nutrition/stocks" data-nav="stocks">Stocks</a>
+        <a href="#/nutrition/menu" data-nav="menu">Menus</a>
+        <a href="#/nutrition/shopping" data-nav="shopping">Courses</a>
+        <span class="nav-label">Sport</span>
+        <a href="#/sport" data-nav="sport">Vue d’ensemble</a>
+        <a href="#/sport/exercises" data-nav="exercises">Exercices</a>
+        <a href="#/sport/programs" data-nav="programs">Programmes</a>
+        <a href="#/sport/session" data-nav="session">Séance</a>
+        <a href="#/sport/history" data-nav="history">Historique</a>
+        <span class="nav-label">Système</span>
+        <a href="#/sources" data-nav="sources">Sources</a>
+        <a href="#/backups" data-nav="backups">Sauvegardes</a>
+        <a href="#/settings" data-nav="settings">Paramètres</a>
+      </nav>
+    </aside>
+    <header class="mobile-header">
+      <a class="brand" href="#/dashboard"><span class="brand-mark">C</span><span>Comida</span></a>
+      <a class="button ghost small" href="#/settings">Réglages</a>
+    </header>
+    <main id="app" class="main" tabindex="-1"><p class="muted">Chargement…</p></main>
+    <nav class="bottom-nav" aria-label="Navigation mobile">
+      <a href="#/dashboard" data-nav="dashboard">Accueil</a>
+      <a href="#/nutrition" data-nav="nutrition">Nutrition</a>
+      <a href="#/sport/session" data-nav="session">Séance</a>
+      <a href="#/sport" data-nav="sport">Sport</a>
+      <a href="#/settings" data-nav="settings">Plus</a>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -2,57 +2,69 @@
 
 ## Stack
 
-- Python 3.12
-- FastAPI pour le backend et les formulaires
-- SQLite pour la persistance locale
-- Jinja2 pour les pages serveur
-- JavaScript, CSS et SVG locaux pour l'interface
-- pytest pour les tests automatisés
+- Python 3.12 et FastAPI pour les API et la sécurité HTTP.
+- SQLite avec transactions, clés étrangères, WAL et instantanés cohérents.
+- Jinja2 pour la coque HTML unique.
+- JavaScript vanilla, CSS et SVG locaux pour la SPA responsive et les graphiques.
+- pytest et HTTPX/TestClient pour les tests.
 
-## Principes
+Aucune IA, aucun service cloud obligatoire, aucune compilation Node.js et aucune ressource externe au fonctionnement quotidien.
 
-- aucun service cloud obligatoire ;
-- aucune intelligence artificielle ;
-- aucun média ou prix inventé ;
-- modules Nutrition et Sport indépendants ;
-- écoute loopback par défaut ;
-- mode réseau local optionnel avec authentification ;
-- sauvegardes atomiques avec contrôle d'intégrité.
+## Flux
 
-## Arborescence cible
+1. FastAPI initialise le schéma et le seed sourcé au premier démarrage.
+2. La coque SPA est servie sur `/` et les routes non API.
+3. Les API `/api/*` appliquent la validation Pydantic, les transactions SQLite et les règles métier.
+4. Les fichiers statiques CC0 sont servis depuis `/static/`.
+5. Les photos et fichiers utilisateur sont servis depuis `/api/files/` avec contrôle du chemin.
+6. Le planificateur de sauvegarde utilise un thread daemon et l'API de sauvegarde SQLite.
+
+## Arborescence
 
 ```text
 app/
-├── main.py
-├── config.py
-├── database.py
-├── schema.sql
-├── security.py
-├── backups.py
-├── sources.py
-├── nutrition/
-├── sport/
-├── templates/
-└── static/
-tests/
-docs/
-data/
+├── factory.py          application, middleware et routage
+├── database.py         connexions, schéma et seed
+├── schema.sql          tables et contraintes
+├── models.py           validation Pydantic
+├── domain.py           calculs et algorithmes déterministes
+├── nutrition/routes.py API Nutrition
+├── sport/routes.py     API Sport
+├── backups.py          archives, manifestes et restauration
+├── security.py         PIN, sessions et loopback
+├── importers.py        import à la demande des textes compatibles
+├── templates/          coque HTML
+├── static/             SPA, CSS et médias CC0
+└── seed/               données d'exercices sourcées
 ```
-
-`data/` est un dossier d'exécution exclu de Git. Il contiendra la base SQLite, les fichiers utilisateur et les sauvegardes.
 
 ## Base de données
 
-Les tables seront préfixées `nutrition_` et `sport_`. Seul le profil général sera partagé.
+Les tables `profile`, `nutrition_settings` et `sport_settings` contiennent les réglages. Les tables Nutrition sont préfixées par leur domaine fonctionnel : `foods`, `recipes`, `recipe_ingredients`, `recipe_history`, `inventory_lots`, `stock_movements`, `menu_*`, `prices`, `shopping_checks` et `batch_*`.
 
-- Nutrition : aliments, nutriments, recettes, sources, stocks, mouvements, menus, courses, prix et batch cooking.
-- Sport : matériel, exercices, médias, programmes, séances, séries et suivi physique facultatif.
-- Système : paramètres, sources, statuts de vérification et sauvegardes.
+Les tables Sport sont `sport_equipment`, `exercises`, `exercise_media`, `programs`, `program_days`, `program_exercises`, `workouts`, `workout_sets`, `body_metrics` et `body_photos`.
+
+Les tables transverses sont `sources`, `app_meta` et `backups`. Les clés étrangères et les contraintes `CHECK` protègent les unités, statuts, quantités et plages de valeurs.
+
+## Calculs
+
+- Mifflin-St Jeor pour une estimation de dépense au repos, avec facteur d'activité et ajustement configurable.
+- Mise à l'échelle mathématique des portions et des nutriments.
+- Conversion uniquement dans les familles masse, volume ou unité identique.
+- Génération de menu déterministe avec exclusions, budget, stocks, péremptions, favoris et variété.
+- Courses déduites des stocks non périmés et formats de prix.
+- Programme Full Body ou Upper/Lower avec exercices compatibles avec le matériel.
+- Progression seulement après deux séances qualifiantes ; aucune augmentation sans justification.
+
+## Sécurité
+
+- `127.0.0.1` par défaut.
+- Mode réseau local optionnel avec PIN PBKDF2, cookie de session et jeton CSRF.
+- En-têtes CSP, `X-Frame-Options`, `nosniff` et `Referrer-Policy`.
+- Requêtes SQL paramétrées et validation des URL HTTP(S).
+- Chemins de fichiers normalisés et uploads limités à 10 Mo.
+- Aucune exposition Internet ou tunnel.
 
 ## Sauvegardes
 
-La sauvegarde utilisera l'API de sauvegarde SQLite pour obtenir un instantané cohérent. Elle inclura les fichiers importants, un manifeste SHA-256 et sera écrite dans un fichier temporaire avant d'être vérifiée puis déplacée atomiquement. La restauration sera effectuée dans un dossier de contrôle avant de remplacer les données actives.
-
-## Réseau
-
-Le serveur écoutera sur `127.0.0.1` par défaut. L'accès au réseau local sera un choix explicite avec protection par code d'accès. Aucune exposition Internet ne sera prévue.
+`BackupManager` crée un instantané SQLite, copie les fichiers importants, calcule les empreintes SHA-256, écrit une archive temporaire, la vérifie puis la renomme atomiquement. La restauration revérifie l'archive et le contrôle SQLite avant le remplacement, avec retour arrière en cas d'erreur.
