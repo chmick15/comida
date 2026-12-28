@@ -2,17 +2,19 @@
 
 ## Fonctionnel
 
-- Les recettes, les prix et les nutriments de production ne sont pas préremplis avec des données fictives. L'utilisateur doit les saisir ou les importer depuis des sources validées.
-- Mercadona refuse l'accès automatisé à la page fournie. Cookpad n'a pas été validé pour un import automatique. La saisie manuelle avec source et date est le chemin prévu.
-- La bibliothèque initiale contient 24 exercices. Elle ne constitue pas une bibliothèque exhaustive.
-- Les médias initiaux sont des images WebP fixes. Aucun GIF ou vidéo n'est inclus sans licence clairement validée.
-- Les illustrations CC0 sont générées par IA et non relues par un coach. Leur statut est « partiellement vérifié ».
+- Les recettes, les prix et les nutriments de production ne sont pas préremplis avec des données fictives. Trois recettes de départ sont disponibles avec source, date et adaptations ; leurs nutriments et prix restent incomplets tant que les données correspondantes ne sont pas renseignées.
+- Mercadona refuse l'accès automatisé à la page fournie. Cookpad, CestaChef et Lavender & Macarons ne sont pas importés automatiquement. La saisie manuelle avec source et date est le chemin prévu.
+- Le falafel CestaChef n'est pas inclus car les étiquettes du houmous et du pain pita ne sont pas vérifiées pour l'exclusion du lait de vache.
+- La bibliothèque contient 24 exercices et ne constitue pas une bibliothèque exhaustive. Seuls 8 exercices ont un GIF CC0 ; les 16 autres n'ont pas d'animation et sont exclus du programme de départ.
+- Les médias initiaux sont des images WebP fixes et 8 GIF CC0. Aucune vidéo n'est incluse.
+- Les illustrations WebP CC0 sont générées par IA et non relues par un coach. Les GIF du dépôt Open Exercise Animations ne sont pas relus par un coach non plus. Leur statut est « partiellement vérifié » et ils sont des guides visuels.
 - Les instructions initiales sont en anglais. Les niveaux peuvent différer entre Free Exercise DB et Open Exercise Illustrations ; le seed conserve un statut partiel.
 - Les besoins caloriques et macronutriments sont des estimations. Mifflin-St Jeor ne s'applique pas au sexe « other » sans cible manuelle.
 - Les conversions d'unités sont limitées aux familles masse, volume et unités identiques.
 - Les accessoires non pesés sont exclus du total et des charges calculées ; seules les charges démontrables à partir des éléments renseignés sont proposées.
 - Les prix sont saisis manuellement avec source, format et date. Aucun prix inconnu n'est remplacé par une estimation silencieuse.
-- Les programmes ne garantissent pas un résultat physique à une date donnée.
+- Le programme de départ est une proposition débutante, pas une prescription médicale. Il faut configurer le kit avant les séries avec haltères et adapter les charges à l'exécution et à la récupération.
+- Les programmes ne garantissent pas un résultat physique à une date donnée. L'adaptation automatique à la fatigue et aux courbatures reste à approfondir ; la progression rule-based existante ne remplace pas un avis professionnel.
 
 ## Technique
 

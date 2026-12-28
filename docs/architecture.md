@@ -12,7 +12,7 @@ Aucune IA, aucun service cloud obligatoire, aucune compilation Node.js et aucune
 
 ## Flux
 
-1. FastAPI initialise le schéma et le seed sourcé au premier démarrage.
+1. FastAPI initialise le schéma et les seeds sourcés. Les imports de recettes, GIF et programme sont additifs, conditionnels aux tables vides et idempotents ; ils ne modifient pas les données utilisateur existantes.
 2. La coque SPA est servie sur `/` et les routes non API.
 3. Les API `/api/*` appliquent la validation Pydantic, les transactions SQLite et les règles métier.
 4. Les fichiers statiques CC0 sont servis depuis `/static/`.
@@ -30,7 +30,8 @@ Aucune IA, aucun service cloud obligatoire, aucune compilation Node.js et aucune
 ```text
 app/
 ├── factory.py          application, middleware et routage
-├── database.py         connexions, schéma et seed
+├── database.py         connexions, schéma et initialisation
+├── content_seed.py     imports additifs et idempotents du contenu
 ├── schema.sql          tables et contraintes
 ├── models.py           validation Pydantic
 ├── domain.py           calculs et algorithmes déterministes
@@ -41,7 +42,7 @@ app/
 ├── importers.py        import à la demande des textes compatibles
 ├── templates/          coque HTML
 ├── static/             SPA, CSS et médias CC0
-└── seed/               données d'exercices sourcées
+└── seed/               exercices, recettes, GIF et programme sourcés
 ```
 
 ## Base de données
@@ -55,12 +56,13 @@ Les tables transverses sont `sources`, `app_meta` et `backups`. Les clés étran
 ## Calculs
 
 - Mifflin-St Jeor pour une estimation de dépense au repos, avec facteur d'activité et ajustement configurable.
-- Mise à l'échelle mathématique des portions et des nutriments.
+- Mise à l'échelle mathématique des portions et des nutriments ; si un ingrédient ou une donnée source manque, les totaux nutritionnels sont `null` et `nutrition_complete` vaut `false`.
 - Conversion uniquement dans les familles masse, volume ou unité identique.
 - Génération de menu déterministe avec exclusions, budget, stocks, péremptions, favoris et variété.
 - Courses déduites des stocks non périmés et formats de prix.
 - Programme Full Body ou Upper/Lower avec exercices compatibles avec le matériel.
-- Progression seulement après deux séances qualifiantes ; aucune augmentation sans justification.
+- Programme de départ Full Body de 12 semaines avec progression en séries/répétitions/durée et semaine de récupération ; charges externes non renseignées jusqu'à configuration du kit.
+- Progression seulement après deux séances qualifiantes ; aucune augmentation sans justification. Sans matériel compatible, la charge recommandée est `null` et l'interface demande « à déterminer ».
 
 ## Sécurité
 

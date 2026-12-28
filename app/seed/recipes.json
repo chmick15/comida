@@ -1,0 +1,242 @@
+{
+  "consulted_on": "2026-12-28",
+  "recipes": [
+    {
+      "name": "Porridge d’avoine sans lait",
+      "category": "petit_dejeuner",
+      "portions": 1,
+      "prep_minutes": 5,
+      "difficulty": null,
+      "instructions": "1. Verser les flocons d’avoine dans un bol et ajouter l’eau chaude. Couvrir avec une assiette propre et laisser gonfler pendant 3 minutes.\n2. Pendant ce temps, chauffer les myrtilles surgelées 1 minute au micro-ondes si souhaité.\n3. Ajouter les myrtilles, les fruits à coque et le miel ou le sirop d’érable, puis mélanger.\n4. Servir immédiatement.",
+      "conservation": null,
+      "substitutions": "Noix ou pacanes ; myrtilles surgelées ; miel ou sirop d’érable, selon les variantes indiquées par la source.",
+      "tips": "La source propose également d’autres fruits, graines ou beurre d’amande en variantes.",
+      "source_key": "recipe_lavender",
+      "source_url": "https://www.lavenderandmacarons.com/3-minute-healthy-oatmeal-recipe-without-milk/",
+      "consulted_on": "2026-12-28",
+      "adaptations": "Recette de Iryna Bychkiv (Lavender & Macarons), publiée en janvier 2020 et mise à jour en novembre 2025. Instructions reformulées en français. La source donne une fourchette d’eau de 1/3 à 1/2 tasse : la valeur de 1/2 tasse est retenue comme adaptation explicite. Les unités sources (cuillères à soupe et tasses) ne sont pas converties. Les nutriments de la source ne sont pas recalculés.",
+      "status": "partial",
+      "ingredients": [
+        {
+          "name": "Flocons d’avoine",
+          "quantity": 5,
+          "unit": "unit",
+          "notes": "Cuillères à soupe (unité source)"
+        },
+        {
+          "name": "Eau chaude",
+          "quantity": 0.5,
+          "unit": "unit",
+          "notes": "Tasses ; adaptation dans la fourchette source 1/3–1/2"
+        },
+        {
+          "name": "Noix ou pacanes hachées",
+          "quantity": 2,
+          "unit": "unit",
+          "notes": "Cuillères à soupe (unité source)"
+        },
+        {
+          "name": "Myrtilles surgelées",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Tasse (unité source)"
+        },
+        {
+          "name": "Miel ou sirop d’érable",
+          "quantity": 2,
+          "unit": "unit",
+          "notes": "Cuillères à soupe (unité source)"
+        }
+      ]
+    },
+    {
+      "name": "Riz sauté aux légumes et à l’œuf",
+      "category": "dejeuner",
+      "portions": 2,
+      "prep_minutes": 20,
+      "difficulty": "hard",
+      "instructions": "1. Utiliser du riz cuit la veille et bien froid, ou le cuire à l’avance puis le laisser refroidir.\n2. Faire sauter la carotte et le maïs dans un wok chaud avec l’huile de tournesol pendant 3 minutes.\n3. Pousser les légumes sur le côté, verser les œufs battus au centre et brouiller.\n4. Ajouter le riz froid et les pois, puis faire sauter le tout à feu vif.\n5. Assaisonner avec la sauce soja et l’huile de sésame, puis servir avec la ciboule ciselée.",
+      "conservation": null,
+      "substitutions": null,
+      "tips": "La source utilise du riz froid de la veille pour la texture du plat.",
+      "source_key": "recipe_cestachef",
+      "source_url": "https://www.cestachef.es/recetas/fried-rice-de-verduras",
+      "consulted_on": "2026-12-28",
+      "adaptations": "Recette CestaChef consultée manuellement. Instructions reformulées en français et quantités sources conservées. Les valeurs nutritionnelles et les prix affichés par la source ne sont pas importés. Vérifier l’étiquette de la sauce soja et des autres produits transformés.",
+      "status": "partial",
+      "ingredients": [
+        {
+          "name": "Riz blanc cuit la veille",
+          "quantity": 300,
+          "unit": "g",
+          "food": {
+            "name": "Riz blanc",
+            "unit": "g"
+          }
+        },
+        {
+          "name": "Œufs",
+          "quantity": 2,
+          "unit": "unit",
+          "notes": "Unités source"
+        },
+        {
+          "name": "Carotte",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Unité source"
+        },
+        {
+          "name": "Maïs doux",
+          "quantity": 80,
+          "unit": "g",
+          "food": {
+            "name": "Maïs doux",
+            "unit": "g"
+          }
+        },
+        {
+          "name": "Petits pois surgelés",
+          "quantity": 80,
+          "unit": "g",
+          "food": {
+            "name": "Petits pois surgelés",
+            "unit": "g"
+          }
+        },
+        {
+          "name": "Sauce soja",
+          "quantity": 3,
+          "unit": "unit",
+          "notes": "Cuillères à soupe (unité source)"
+        },
+        {
+          "name": "Huile de sésame",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Cuillère à soupe (unité source)"
+        },
+        {
+          "name": "Huile de tournesol",
+          "quantity": 22,
+          "unit": "ml",
+          "food": {
+            "name": "Huile de tournesol",
+            "unit": "ml"
+          }
+        },
+        {
+          "name": "Ciboule",
+          "quantity": 2,
+          "unit": "unit",
+          "notes": "Unités source"
+        }
+      ]
+    },
+    {
+      "name": "Guiso de lentilles, pois chiches, riz et légumes",
+      "category": "dejeuner",
+      "portions": 6,
+      "prep_minutes": 90,
+      "difficulty": null,
+      "instructions": "1. Couper l’oignon, l’ail et le poivron. Les placer dans une casserole avec un peu d’huile et de sel ; la source ne précise pas les quantités de ces deux assaisonnements.\n2. Ajouter le riz et remuer pendant que les autres légumes sont préparés. Après environ 5 minutes, ajouter les légumes, saler et poivrer, puis remuer encore environ 5 minutes. Incorporer les pois chiches et les lentilles déjà cuits avec un peu de pimentón.\n3. Ajouter la sauce tomate puis l’eau tiède. Couvrir et laisser environ 10 à 15 minutes. Goûter et vérifier que le riz integral est tendre, en prolongeant la cuisson si nécessaire.\n4. Ajouter l’origan et laisser reposer quelques minutes avant de servir.",
+      "conservation": null,
+      "substitutions": "La source permet de remplacer le riz integral par un autre riz et la sauce tomate par de la tomate nature.",
+      "tips": null,
+      "source_key": "recipe_cookpad",
+      "source_url": "https://cookpad.com/es/recetas/12513225-guiso-de-lentejas-garbanzos-arroz-y-verduras-vegano",
+      "consulted_on": "2026-12-28",
+      "adaptations": "Recette de Pedro Angel Lazarte (@pipi1318), publiée le 12 mai 2020 sur Cookpad. Instructions reformulées en français ; les quantités sources sont conservées. La source mentionne un peu d’huile et de sel dans les étapes sans quantité : aucune quantité n’est inventée. La mention de conservation « jusqu’au lendemain » n’est pas transformée en consigne de sécurité. Aucun nutriment ou prix n’est importé.",
+      "status": "partial",
+      "ingredients": [
+        {
+          "name": "Lentilles cuites",
+          "quantity": 350,
+          "unit": "g",
+          "food": {
+            "name": "Lentilles cuites",
+            "unit": "g"
+          }
+        },
+        {
+          "name": "Pois chiches cuits",
+          "quantity": 200,
+          "unit": "g",
+          "food": {
+            "name": "Pois chiches cuits",
+            "unit": "g"
+          }
+        },
+        {
+          "name": "Riz integral",
+          "quantity": 200,
+          "unit": "g",
+          "food": {
+            "name": "Riz integral",
+            "unit": "g"
+          }
+        },
+        {
+          "name": "Carotte",
+          "quantity": 0.5,
+          "unit": "unit",
+          "notes": "Demi-carotte (unité source)"
+        },
+        {
+          "name": "Oignon",
+          "quantity": 0.5,
+          "unit": "unit",
+          "notes": "Demi-oignon (unité source)"
+        },
+        {
+          "name": "Ail",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Gousse (unité source)"
+        },
+        {
+          "name": "Poivron",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Petits morceaux ; quantité indicative de la source"
+        },
+        {
+          "name": "Batata",
+          "quantity": 0.5,
+          "unit": "unit",
+          "notes": "Demi-batata (unité source)"
+        },
+        {
+          "name": "Pomme de terre",
+          "quantity": 0.5,
+          "unit": "unit",
+          "notes": "Demi-pomme de terre (unité source)"
+        },
+        {
+          "name": "Sauce tomate",
+          "quantity": 250,
+          "unit": "g",
+          "food": {
+            "name": "Sauce tomate",
+            "unit": "g"
+          }
+        },
+        {
+          "name": "Eau chaude",
+          "quantity": 1.5,
+          "unit": "l",
+          "food": {
+            "name": "Eau",
+            "unit": "l"
+          }
+        },
+        {
+          "name": "Assaisonnement",
+          "quantity": 1,
+          "unit": "unit",
+          "notes": "Sel, poivre, pimentón et origan au goût ; quantités non précisées"
+        }
+      ]
+    }
+  ]
+}

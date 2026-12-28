@@ -195,7 +195,7 @@ def recipe_details(connection: sqlite3.Connection, recipe_id: int, portions: int
     recipe.update({
         "requested_portions": target_portions,
         "ingredients": ingredients,
-        "nutrition": {key: round(value, 2) for key, value in totals.items()},
+        "nutrition": {key: round(value, 2) if complete else None for key, value in totals.items()},
         "nutrition_complete": complete,
         "estimated_cost": round(total_cost, 2) if cost_complete else None,
         "cost_complete": cost_complete,

@@ -1,0 +1,22 @@
+{
+  "consulted_on": "2026-12-28",
+  "source": {
+    "key": "exercise_animation_media",
+    "name": "Open Exercise Animations",
+    "url": "https://github.com/alejacre/open-exercise-animations",
+    "license": "CC0-1.0 pour les médias ; MIT pour le code",
+    "author": "alejacre",
+    "status": "partial",
+    "notes": "GIF CC0 1.0. Le dépôt indique qu’aucun coach ou physiothérapeute n’a relu la technique : guide visuel uniquement, pas un avis médical ou sportif validé."
+  },
+  "mappings": [
+    {"external_id": "Bodyweight_Squat", "animation_id": "bodyweight-squat"},
+    {"external_id": "Pushups", "animation_id": "push-up"},
+    {"external_id": "Plank", "animation_id": "front-plank"},
+    {"external_id": "Dumbbell_Lunges", "animation_id": "dumbbell-forward-lunge"},
+    {"external_id": "Dumbbell_Bicep_Curl", "animation_id": "dumbbell-curl"},
+    {"external_id": "Side_Lateral_Raise", "animation_id": "dumbbell-lateral-raise"},
+    {"external_id": "Bent_Over_Two-Dumbbell_Row", "animation_id": "dumbbell-bent-over-row"},
+    {"external_id": "Butt_Lift_Bridge", "animation_id": "glute-bridge"}
+  ]
+}
