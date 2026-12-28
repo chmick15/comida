@@ -102,7 +102,26 @@ def test_nutrition_workflow(client):
     menu = response.json()
     assert len(menu["slots"]) == 2
     assert all(slot["item"] for slot in menu["slots"])
-    item_id = menu["slots"][0]["item"]["id"]
+    slot = menu["slots"][0]
+    item_id = slot["item"]["id"]
+    for enabled in (False, True):
+        response = client.put(
+            f"/api/menu/slots/{slot['id']}",
+            json={
+                "day_of_week": slot["day_of_week"],
+                "slot_key": slot["slot_key"],
+                "label": slot["label"],
+                "time": slot["time"],
+                "enabled": enabled,
+            },
+        )
+        assert response.status_code == 200, response.text
+        assert response.json()["enabled"] == int(enabled)
+        updated = client.get(f"/api/menu?week_start={week}").json()
+        updated_slot = next(item for item in updated["slots"] if item["id"] == slot["id"])
+        assert updated_slot["enabled"] == int(enabled)
+        assert updated_slot["item"]["id"] == item_id
+
     validated = client.post(f"/api/menu/items/{item_id}/validate")
     assert validated.status_code == 200, validated.text
     assert validated.json()["stock"]["deductions"]

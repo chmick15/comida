@@ -110,7 +110,11 @@ function parseHash() {
 }
 
 function setActive(section) {
-  document.querySelectorAll('[data-nav]').forEach(link => link.classList.toggle('active', link.dataset.nav === section));
+  const parentSections = { batch: 'nutrition', metrics: 'sport', equipment: 'sport' };
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    const isParent = link.closest('.bottom-nav') && link.dataset.nav === parentSections[section];
+    link.classList.toggle('active', link.dataset.nav === section || isParent);
+  });
 }
 
 function chart(points, label) {
@@ -128,6 +132,16 @@ function chart(points, label) {
     return `<circle cx="${x}" cy="${y}" r="5"><title>${esc(points[index].label)} : ${esc(value)}</title></circle>`;
   }).join('');
   return `<svg class="chart" viewBox="0 0 600 220" role="img" aria-label="${esc(label)}"><polyline points="${coordinates}"></polyline>${circles}</svg>`;
+}
+
+function mediaFigure(media, name) {
+  const source = media.url || (media.path ? `/static/${media.path}` : '');
+  if (!source) return '';
+  const caption = `${media.frame_order === 0 ? 'Position de départ' : 'Position d’arrivée'} · ${media.license || 'Licence non renseignée'}`;
+  if (media.kind === 'video') {
+    return `<figure><video controls src="${esc(source)}"></video><figcaption>${esc(caption)}</figcaption></figure>`;
+  }
+  return `<figure><img src="${esc(source)}" alt="${esc(name)}" loading="lazy"><figcaption>${esc(caption)}</figcaption></figure>`;
 }
 
 async function renderDashboard() {
@@ -161,6 +175,8 @@ async function renderNutrition() {
       <a class="card" href="#/nutrition/recipes"><h2>Recettes</h2><div class="metric">${bootstrap.counts.recipes}<small>Bibliothèque locale</small></div><p class="muted">Sources, portions et nutriments</p></a>
       <a class="card" href="#/nutrition/stocks"><h2>Stocks</h2><div class="metric">${stocks.length}<small>Lots suivis</small></div><p class="${expiring ? 'danger' : 'muted'}">${expiring} lot(s) à péremption dépassée</p></a>
       <a class="card" href="#/nutrition/menu"><h2>Menu de la semaine</h2><div class="metric">${menu.slots.filter(slot => slot.item).length}<small>Repas planifiés</small></div><p class="muted">${esc(menu.mode)}</p></a>
+      <a class="card" href="#/nutrition/batch"><h2>Batch cooking</h2><div class="metric">Préparer</div><p class="muted">Temps disponible et ingrédients communs</p></a>
+      <a class="card" href="#/nutrition/shopping"><h2>Courses</h2><div class="metric">Optimiser</div><p class="muted">Stocks déduits, prix jamais inventés</p></a>
     </div>
     <div class="grid two" style="margin-top:18px">
       <section class="card"><h2>Besoins estimés</h2><div class="metric">${bootstrap.needs.calories ? formatNumber(bootstrap.needs.calories, 0) : '—'}<small>kcal / jour</small></div><p class="muted">Protéines ${formatNumber(bootstrap.needs.protein_g)} g · Glucides ${formatNumber(bootstrap.needs.carbs_g)} g · Lipides ${formatNumber(bootstrap.needs.fat_g)} g</p><a class="button ghost small" href="#/settings">Configurer le profil</a></section>
@@ -178,7 +194,7 @@ async function renderRecipes(editId = null) {
   const visibleRecipes = recipes.filter(recipe => (!query || `${recipe.name} ${recipe.category || ''}`.toLowerCase().includes(query.toLowerCase())) && (!favoritesOnly || recipe.favorite));
   app.innerHTML = `${pageHead('Nutrition', 'Recettes', 'Chaque recette conserve sa source, ses adaptations et son statut de vérification.', '<a class="button" href="#/nutrition/recipes/new">Nouvelle recette</a>')}
     <form data-form="recipe-search" class="card"><div class="actions"><input name="q" value="${esc(query)}" placeholder="Rechercher une recette" style="max-width:420px"><label class="checkbox"><input type="checkbox" name="favorite" ${favoritesOnly ? 'checked' : ''}> Favoris</label><button class="button ghost" type="submit">Filtrer</button></div></form>
-    ${visibleRecipes.length ? `<div class="grid three">${visibleRecipes.map(recipe => `<article class="card"><div class="actions" style="justify-content:space-between"><h2>${esc(recipe.name)}</h2>${badge(recipe.status)}</div><p class="muted">${esc(recipe.category || 'Sans catégorie')} · ${recipe.prep_minutes ?? '—'} min · ${recipe.portions} portion(s)</p><p class="small">${formatNumber(recipe.nutrition.calories_kcal, 0)} kcal · ${formatNumber(recipe.nutrition.protein_g)} g protéines</p><p class="small ${recipe.excluded ? 'danger' : 'muted'}">${recipe.excluded ? esc(recipe.exclusion_reasons.join(', ')) : recipe.cost_complete ? `${formatNumber(recipe.estimated_cost, 2)} € estimés` : 'Coût incomplet'}</p><div class="actions"><a class="button ghost small" href="#/nutrition/recipes/${recipe.id}">Ouvrir les détails</a></div></article>`).join('')}</div>` : empty('Aucune recette ne correspond. Ajoutez une recette avec sa source réelle.')}
+    ${visibleRecipes.length ? `<div class="grid three">${visibleRecipes.map(recipe => `<article class="card"><div class="actions" style="justify-content:space-between"><h2>${esc(recipe.name)}</h2>${badge(recipe.status)}</div><p class="muted">${esc(recipe.category || 'Sans catégorie')} · ${recipe.prep_minutes ?? '—'} min · ${recipe.portions} portion(s)</p><p class="small">${formatNumber(recipe.nutrition.calories_kcal, 0)} kcal · ${formatNumber(recipe.nutrition.protein_g)} g protéines</p><p class="small ${recipe.excluded ? 'danger' : 'muted'}">${recipe.excluded ? esc(recipe.exclusion_reasons.join(', ')) : recipe.cost_complete ? `${formatNumber(recipe.estimated_cost, 2)} € estimés` : 'Coût incomplet'}</p><div class="actions"><a class="button ghost small" href="#/nutrition/recipes/${recipe.id}/view">Ouvrir les détails</a></div></article>`).join('')}</div>` : empty('Aucune recette ne correspond. Ajoutez une recette avec sa source réelle.')}
     <details class="card details"><summary>Ajouter un aliment nutritionnel</summary><form data-form="food" class="form-grid" style="margin-top:18px">
       ${field('Nom', 'name', '', { required: true })}${field('Catégorie', 'category')}
       ${selectField('Unité', 'unit', 'g', [['g', 'g'], ['kg', 'kg'], ['ml', 'ml'], ['l', 'l'], ['unit', 'unité']])}
@@ -196,6 +212,30 @@ function ingredientRow(ingredient = {}, foods = []) {
   return `<div class="ingredient-row"><select class="ing-food" aria-label="Aliment">${options}</select><input class="ing-name" aria-label="Nom de l’ingrédient" placeholder="Nom" value="${esc(ingredient.name || '')}" required><input class="ing-qty" aria-label="Quantité" type="number" min="0" step="0.001" value="${esc(ingredient.quantity ?? '')}" required><select class="ing-unit" aria-label="Unité">${['g', 'kg', 'ml', 'l', 'unit'].map(unit => `<option ${ingredient.unit === unit ? 'selected' : ''}>${unit}</option>`).join('')}</select><button class="button danger small" type="button" data-action="remove-ingredient">Retirer</button></div>`;
 }
 
+async function renderRecipeDetail(id) {
+  setActive('recipes');
+  const [initial, history] = await Promise.all([api(`/recipes/${id}`), api(`/recipes/${id}/history`)]);
+  const recipe = initial.requested_portions === initial.portions ? initial : await api(`/recipes/${id}?portions=${initial.portions}`);
+  const nutrition = recipe.nutrition || {};
+  const source = recipe.source_url ? `<a href="${esc(recipe.source_url)}" target="_blank" rel="noopener noreferrer">Consulter la source</a>` : 'Source non renseignée';
+  app.innerHTML = `${pageHead('Nutrition', recipe.name, `${recipe.category || 'Recette'} · ${recipe.portions} portion(s) de base · ${recipe.prep_minutes ?? '—'} min`, `<a class="button" href="#/nutrition/recipes/${id}/edit">Modifier</a><a class="button ghost" href="#/nutrition/recipes">Retour</a>`)}
+    <div class="grid four">
+      <div class="card"><div class="metric">${recipe.nutrition_complete ? formatNumber(nutrition.calories_kcal, 0) : '—'}<small>kcal · ${recipe.nutrition_complete ? 'estimation calculée' : 'données incomplètes'}</small></div></div>
+      <div class="card"><div class="metric">${recipe.nutrition_complete ? formatNumber(nutrition.protein_g) : '—'}<small>protéines · grammes</small></div></div>
+      <div class="card"><div class="metric">${recipe.nutrition_complete ? formatNumber(nutrition.carbs_g) : '—'}<small>glucides · grammes</small></div></div>
+      <div class="card"><div class="metric">${recipe.nutrition_complete ? formatNumber(nutrition.fat_g) : '—'}<small>lipides · grammes</small></div></div>
+    </div>
+    <div class="grid two" style="margin-top:18px">
+      <section class="card"><h2>Ingrédients</h2><div class="table-wrap"><table><thead><tr><th>Ingrédient</th><th>Quantité</th><th>Coût</th></tr></thead><tbody>${recipe.ingredients.map(item => `<tr><td>${esc(item.food_name || item.name)}</td><td>${formatNumber(item.scaled_quantity, 3)} ${esc(item.unit)}</td><td>${item.estimated_cost === null ? badge('unavailable') : `${formatNumber(item.estimated_cost, 2)} €`}</td></tr>`).join('')}</tbody></table></div><p class="small muted">Quantités pour ${recipe.requested_portions} portion(s). Les portions sont recalculées mathématiquement.</p></section>
+      <section class="card"><h2>Source et traçabilité</h2><div class="list"><div class="row"><div class="row-main"><div class="row-title">Statut de la recette</div></div>${badge(recipe.status)}</div><p class="small">${source}</p><p class="small muted">Consultée le ${formatDate(recipe.consulted_on)}</p><p class="small ${recipe.cost_complete ? 'muted' : 'danger'}">${recipe.cost_complete ? `Coût estimé : ${formatNumber(recipe.estimated_cost, 2)} €` : 'Coût incomplet ou prix inconnu'}</p>${recipe.excluded ? `<p class="danger small">Exclusions : ${esc(recipe.exclusion_reasons.join(', '))}</p>` : ''}${recipe.adaptations ? `<h3>Adaptations</h3><p class="prose small">${esc(recipe.adaptations)}</p>` : ''}</div></section>
+    </div>
+    <div class="grid two" style="margin-top:18px">
+      <section class="card"><h2>Préparation</h2><p class="prose">${esc(recipe.instructions || 'Instructions non renseignées.')}</p></section>
+      <section class="card"><h2>Conservation et substitutions</h2><p class="prose small">${esc(recipe.conservation || 'Conservation non documentée.')}</p>${recipe.substitutions ? `<h3>Substitutions</h3><p class="prose small">${esc(recipe.substitutions)}</p>` : ''}${recipe.tips ? `<h3>Astuces</h3><p class="prose small">${esc(recipe.tips)}</p>` : ''}</section>
+    </div>
+    <section class="card" style="margin-top:18px"><h2>Historique</h2>${history.length ? `<div class="list">${history.map(item => `<div class="row"><div class="row-main"><div class="row-title">${esc(item.action)} · ${item.portions} portion(s)</div><div class="row-sub">${formatDate(item.performed_on)}</div></div></div>`).join('')}</div>` : empty('Aucune préparation enregistrée')}</section>`;
+}
+
 async function renderRecipeForm(id = null) {
   setActive('recipes');
   const [foods, recipe, history] = await Promise.all([api('/foods'), id ? api(`/recipes/${id}`) : Promise.resolve(null), id ? api(`/recipes/${id}/history`) : Promise.resolve([])]);
@@ -209,7 +249,7 @@ async function renderRecipeForm(id = null) {
       <h3 style="margin-top:22px">Ingrédients</h3><div id="ingredient-list">${(value.ingredients || []).map(item => ingredientRow(item, foods)).join('') || ingredientRow({}, foods)}</div>
       <button class="button ghost small" type="button" data-action="add-ingredient">Ajouter un ingrédient</button>
       ${textArea('Instructions', 'instructions', value.instructions)}${textArea('Conservation', 'conservation', value.conservation)}${textArea('Substitutions', 'substitutions', value.substitutions)}${textArea('Astuces culinaires', 'tips', value.tips)}
-      <div class="actions" style="margin-top:18px"><button class="button" type="submit">Enregistrer</button><a class="button ghost" href="#/nutrition/recipes">Annuler</a></div>
+      <div class="actions" style="margin-top:18px"><button class="button" type="submit">Enregistrer</button><a class="button ghost" href="${id ? `#/nutrition/recipes/${id}/view` : '#/nutrition/recipes'}">Annuler</a></div>
     </form>
     ${id ? `<section class="card" style="margin-top:18px"><h2>Historique</h2>${history.length ? `<div class="list">${history.map(item => `<div class="row"><div class="row-main"><div class="row-title">${esc(item.action)} · ${item.portions} portion(s)</div><div class="row-sub">${formatDate(item.performed_on)}</div></div></div>`).join('')}</div>` : empty('Aucune préparation enregistrée')}</section>` : ''}`;
 }
@@ -243,8 +283,8 @@ async function renderMenu() {
   const [menu, recipes] = await Promise.all([api(`/menu?week_start=${week}`), api('/recipes')]);
   app.innerHTML = `${pageHead('Nutrition', 'Menus hebdomadaires', 'Quatre modes, sans adaptation automatique des repas en fonction du sport.')}
     <section class="card"><form data-form="menu-week" class="form-grid three">${field('Semaine du', 'week_start', week, { type: 'date', required: true })}${selectField('Mode', 'mode', menu.mode, [['automatic', 'Automatique'], ['manual', 'Manuel'], ['semi_automatic', 'Semi-automatique'], ['free', 'Libre']])}<div class="actions" style="align-self:end"><button class="button" type="submit">Enregistrer le mode</button><button class="button ghost" type="button" data-action="generate-menu" data-week="${week}">Générer</button></div></form></section>
-    <section class="card" style="margin-top:18px"><h2>Créneaux</h2><form data-form="slot" data-week="${week}" class="form-grid three">${field('Jour', 'day_of_week', '0', { type: 'number', min: 0, max: 6 })}${field('Clé', 'slot_key', 'meal', { required: true })}${field('Libellé', 'label', 'Repas', { required: true })}${field('Horaire', 'time', '', { type: 'time' })}<label class="checkbox"><input type="checkbox" name="enabled" checked> Actif</label><div><button class="button small" type="submit">Ajouter le créneau</button></div></form>
-      ${menu.slots.length ? `<div class="list" style="margin-top:18px">${menu.slots.map(slot => `<div class="row"><div class="row-main"><div class="row-title">${esc(dayNames[slot.day_of_week])} · ${esc(slot.label)} ${esc(slot.time || '')}</div><div class="row-sub">${slot.recipe ? esc(slot.recipe.name) : 'Aucun repas'} ${slot.item?.validated ? '· Validé' : ''}</div></div><form data-form="menu-item" data-id="${slot.item?.id || ''}" class="actions">${slot.item ? `<select name="recipe_id">${recipes.map(recipe => `<option value="${recipe.id}" ${recipe.id === slot.item.recipe_id ? 'selected' : ''}>${esc(recipe.name)}</option>`).join('')}</select><input name="portions" type="number" min="1" value="${slot.item.portions}" style="width:80px"><button class="button ghost small" type="submit">Choisir</button><button class="button small" type="button" data-action="validate-meal" data-id="${slot.item.id}">Valider</button>` : '<span class="muted small">Non planifié</span>'}</form><button class="button danger small" type="button" data-action="delete-slot" data-id="${slot.id}">Retirer</button></div>`).join('')}</div>` : empty('Ajoutez des créneaux pour configurer vos repas')}</section>`;
+    <section class="card" style="margin-top:18px"><h2>Créneaux</h2><form data-form="slot" data-week="${week}" class="form-grid three"><div class="full actions"><button class="button ghost small" type="button" data-action="preset-slot" data-key="breakfast" data-label="Petit-déjeuner" data-time="08:00">Petit-déjeuner</button><button class="button ghost small" type="button" data-action="preset-slot" data-key="lunch" data-label="Déjeuner" data-time="12:30">Déjeuner</button><button class="button ghost small" type="button" data-action="preset-slot" data-key="dinner" data-label="Dîner" data-time="20:00">Dîner</button><button class="button ghost small" type="button" data-action="preset-slot" data-key="snack" data-label="Collation" data-time="17:00">Collation</button></div>${field('Jour', 'day_of_week', '0', { type: 'number', min: 0, max: 6 })}${field('Clé', 'slot_key', 'meal', { required: true })}${field('Libellé', 'label', 'Repas', { required: true })}${field('Horaire', 'time', '', { type: 'time' })}<label class="checkbox"><input type="checkbox" name="enabled" checked> Actif</label><div><button class="button small" type="submit">Ajouter le créneau</button></div></form>
+      ${menu.slots.length ? `<div class="list" style="margin-top:18px">${menu.slots.map(slot => `<div class="row"><div class="row-main"><div class="row-title">${esc(dayNames[slot.day_of_week])} · ${esc(slot.label)} ${esc(slot.time || '')}</div><div class="row-sub">${slot.recipe ? esc(slot.recipe.name) : 'Aucun repas'} ${slot.item?.validated ? '· Validé' : ''}</div></div><form data-form="menu-item" data-id="${slot.item?.id || ''}" class="actions">${slot.item ? `<select name="recipe_id">${recipes.map(recipe => `<option value="${recipe.id}" ${recipe.id === slot.item.recipe_id ? 'selected' : ''}>${esc(recipe.name)}</option>`).join('')}</select><input name="portions" type="number" min="1" value="${slot.item.portions}" style="width:80px"><button class="button ghost small" type="submit">Choisir</button><button class="button small" type="button" data-action="validate-meal" data-id="${slot.item.id}">Valider</button>` : '<span class="muted small">Non planifié</span>'}</form><button class="button ghost small" type="button" data-action="toggle-slot" data-id="${slot.id}" data-day="${slot.day_of_week}" data-key="${esc(slot.slot_key)}" data-label="${esc(slot.label)}" data-time="${esc(slot.time || '')}" data-enabled="${slot.enabled ? 0 : 1}">${slot.enabled ? 'Désactiver' : 'Activer'}</button><button class="button danger small" type="button" data-action="delete-slot" data-id="${slot.id}">Retirer</button></div>`).join('')}</div>` : empty('Ajoutez des créneaux pour configurer vos repas')}</section>`;
 }
 
 async function renderShopping() {
@@ -260,7 +300,7 @@ async function renderShopping() {
 }
 
 async function renderBatch() {
-  setActive('nutrition');
+  setActive('batch');
   const [recipes, sessions] = await Promise.all([api('/recipes'), api('/batch-sessions')]);
   app.innerHTML = `${pageHead('Nutrition', 'Batch cooking', 'Choisissez les jours, le temps disponible et les recettes à préparer.')}
     <div class="grid two"><section class="card"><h2>Nouvelle session</h2><form data-form="batch" class="form-grid">${field('Date', 'session_date', isoToday(), { type: 'date', required: true })}${field('Temps disponible (min)', 'available_minutes', 60, { type: 'number', min: 1, required: true })}${field('Portions', 'portions', 1, { type: 'number', min: 1 })}${textArea('Notes', 'notes')}<div class="full"><strong>Recettes</strong><div class="list" style="margin-top:10px">${recipes.map(recipe => `<label class="checkbox"><input type="checkbox" name="recipe_ids" value="${recipe.id}"> ${esc(recipe.name)} · ${recipe.prep_minutes ?? '—'} min</label>`).join('')}</div></div><div class="full actions"><button class="button" type="submit">Créer la session</button><button class="button ghost" type="button" data-action="optimize-batch">Optimiser avec ces recettes</button></div></form></section>
@@ -270,9 +310,9 @@ async function renderBatch() {
 async function renderSport() {
   setActive('sport');
   const [bootstrap, equipment, workouts] = await Promise.all([api('/bootstrap'), api('/equipment'), api('/workouts')]);
-  app.innerHTML = `${pageHead('Sport', 'Entraînement', 'Programmes progressifs compatibles avec votre kit de 20 kg au total.')}
+  app.innerHTML = `${pageHead('Sport', 'Entraînement', `Programmes progressifs compatibles avec votre kit de ${formatNumber(bootstrap.sport_settings.total_kit_kg, 1)} kg au total.`)}
     <div class="grid four"><div class="card"><div class="metric">${formatNumber(equipment.summary.recorded_total_kg, 1)} kg<small>Matériel configuré</small></div></div><div class="card"><div class="metric">${bootstrap.counts.exercises}<small>Exercices sourcés</small></div></div><div class="card"><div class="metric">${bootstrap.counts.programs}<small>Programmes</small></div></div><div class="card"><div class="metric">${workouts.length}<small>Séances</small></div></div></div>
-    <div class="grid two" style="margin-top:18px"><section class="card"><h2>Prochaine action</h2><p class="muted">Ouvrez une séance pour afficher les médias, les instructions, les séries et le chronomètre de repos.</p><a class="button" href="#/sport/session">Ouvrir la séance</a></section><section class="card"><h2>Matériel</h2><p class="muted">${esc(equipment.summary.configured_kinds.join(', ') || 'Aucun équipement configuré')}</p><a class="button ghost small" href="#/sport/equipment">Configurer le kit</a></section></div>`;
+    <div class="grid three" style="margin-top:18px"><section class="card"><h2>Prochaine action</h2><p class="muted">Ouvrez une séance pour afficher les médias, les instructions, les séries et le chronomètre de repos.</p><a class="button" href="#/sport/session">Ouvrir la séance</a></section><section class="card"><h2>Matériel</h2><p class="muted">${esc(equipment.summary.configured_kinds.join(', ') || 'Aucun équipement configuré')}</p><a class="button ghost small" href="#/sport/equipment">Configurer le kit</a></section><section class="card"><h2>Suivi physique</h2><p class="muted">Mensurations et photos locales, sans pesée obligatoire.</p><a class="button ghost small" href="#/sport/metrics">Ouvrir le suivi</a></section></div>`;
 }
 
 async function renderExercises() {
@@ -283,7 +323,7 @@ async function renderExercises() {
   app.innerHTML = `${pageHead('Sport', 'Bibliothèque d’exercices', 'Textes Unlicense et illustrations CC0. Les médias incertains sont exclus.', '<a class="button ghost" href="#/sport/exercises/new">Nouvel exercice</a><button class="button ghost" data-action="import-exercises">Importer les textes compatibles</button>')}
     <form data-form="exercise-search" class="card"><div class="actions"><input name="q" value="${esc(query)}" placeholder="Rechercher un exercice" style="max-width:420px"><button class="button ghost" type="submit">Rechercher</button></div></form>
     ${exercises.length ? `<div class="grid two" style="margin-top:18px">${exercises.map(exercise => `<article class="card"><div class="actions" style="justify-content:space-between"><h2>${esc(exercise.name)}</h2>${badge(exercise.status)}</div><p class="muted">${esc(exercise.equipment)} · ${esc(exercise.level || 'niveau non renseigné')} · ${esc((exercise.primary_muscles || []).join(', '))}</p>
-      ${exercise.media.length ? `<div class="exercise-media">${exercise.media.map(media => media.kind === 'video' ? `<video controls src="${esc(media.url || media.path)}"></video>` : `<figure><img src="${esc(media.url || `/static/${media.path}`)}" alt="${esc(exercise.name)}" loading="lazy"><figcaption>${esc(media.frame_order === 0 ? 'Position de départ' : 'Position d’arrivée')} · ${esc(media.license)}</figcaption></figure>`).join('')}</div>` : '<p class="small danger">Média indisponible : description technique fournie, aucun média inventé.</p>'}
+      ${exercise.media.length ? `<div class="exercise-media">${exercise.media.map(media => mediaFigure(media, exercise.name)).join('')}</div>` : '<p class="small danger">Média indisponible : description technique fournie, aucun média inventé.</p>'}
       <details class="details"><summary>Instructions et muscles</summary><ol>${(exercise.instructions || []).map(instruction => `<li>${esc(instruction)}</li>`).join('')}</ol><p class="small muted">Secondaires : ${esc((exercise.secondary_muscles || []).join(', ') || 'non renseignés')}</p>${(exercise.common_errors || []).length ? `<p class="small">Erreurs fréquentes : ${esc(exercise.common_errors.join(' ; '))}</p>` : ''}</details>
       <p class="tiny muted">${esc(exercise.media[0]?.attribution || 'Source : Free Exercise DB, Unlicense')}</p><a class="button ghost small" href="#/sport/exercises/${exercise.id}">Modifier</a></article>`).join('')}</div>` : empty('Aucun exercice ne correspond à la recherche')}`;
 }
@@ -356,7 +396,7 @@ async function renderSession(workoutId = null) {
     ${workout.exercises?.length ? `<div class="grid two">${workout.exercises.map(exercise => {
       const progression = progressionMap[exercise.id];
       return `<article class="card session-card"><h2>${esc(exercise.name)}</h2><p class="muted">${exercise.sets} séries · ${exercise.reps_min}–${exercise.reps_max} répétitions · Repos ${exercise.rest_seconds ?? '—'} s</p>
-        ${exercise.media?.length ? `<div class="exercise-media">${exercise.media.map(media => `<figure><img src="${esc(media.url || `/static/${media.path}`)}" alt="${esc(exercise.name)}" loading="lazy"><figcaption>${esc(media.license)}</figcaption></figure>`).join('')}</div>` : '<p class="small danger">Média indisponible</p>'}
+        ${exercise.media?.length ? `<div class="exercise-media">${exercise.media.map(media => mediaFigure(media, exercise.name)).join('')}</div>` : '<p class="small danger">Média indisponible</p>'}
         <p class="small muted">Muscles : ${esc((exercise.primary_muscles || []).join(', '))} · Tempo : ${esc(exercise.exercise_tempo || exercise.tempo || 'non renseigné')}</p>
         <p class="small accent">Charge conseillée : ${progression ? `${formatNumber(progression.weight_kg)} kg` : 'à déterminer'} ${progression ? `· ${esc(progression.reason)}` : ''}</p>
         <details class="details"><summary>Instructions</summary><ol>${(exercise.instructions || []).map(instruction => `<li>${esc(instruction)}</li>`).join('')}</ol></details>
@@ -369,15 +409,25 @@ async function renderSession(workoutId = null) {
 
 async function renderHistory() {
   setActive('history');
-  const workouts = await api('/workouts');
+  const { params } = parseHash();
+  const [workouts, exercises] = await Promise.all([api('/workouts'), api('/exercises')]);
   const points = workouts.slice().reverse().map(workout => ({ label: formatDate(workout.started_at), value: workout.stats.volume_kg }));
+  const selectedExerciseId = Number(params.get('exercise')) || exercises[0]?.id || null;
+  const selectedExercise = exercises.find(exercise => exercise.id === selectedExerciseId);
+  const selectedWorkouts = workouts.slice().reverse().map(workout => ({
+    label: formatDate(workout.started_at),
+    sets: workout.sets.filter(set => set.exercise_id === selectedExerciseId),
+  })).filter(item => item.sets.length);
+  const volumePoints = selectedWorkouts.map(item => ({ label: item.label, value: item.sets.reduce((total, set) => total + set.actual_reps * set.weight_kg, 0) }));
+  const repetitionPoints = selectedWorkouts.map(item => ({ label: item.label, value: item.sets.reduce((total, set) => total + set.actual_reps, 0) }));
   app.innerHTML = `${pageHead('Sport', 'Historique', 'Charges, répétitions et volume sont des indicateurs calculés, pas des mesures physiologiques.')}
     <section class="card"><h2>Volume d’entraînement</h2>${chart(points, 'Volume en kilogrammes')}</section>
+    <section class="card" style="margin-top:18px"><h2>Progression par exercice</h2>${exercises.length ? `<form data-form="history-filter" class="form-grid" style="margin-bottom:18px">${selectField('Exercice', 'exercise_id', selectedExerciseId, exercises.map(exercise => [exercise.id, exercise.name]))}<div class="actions" style="align-self:end"><button class="button ghost" type="submit">Afficher</button></div></form><h3>${esc(selectedExercise?.name || 'Exercice')}</h3><div class="grid two"><section><h3>Volume</h3>${chart(volumePoints, 'Volume de l’exercice en kilogrammes')}</section><section><h3>Répétitions</h3>${chart(repetitionPoints, 'Répétitions de l’exercice')}</section></div>` : empty('Aucun exercice disponible')}</section>
     <section class="card" style="margin-top:18px"><h2>Séances</h2>${workouts.length ? `<div class="list">${workouts.map(workout => `<div class="row"><div class="row-main"><div class="row-title">Séance #${workout.id} · ${formatDate(workout.started_at)}</div><div class="row-sub">${workout.stats.sets} séries · ${workout.stats.repetitions} répétitions · ${formatNumber(workout.stats.volume_kg, 0)} kg · RPE ${formatNumber(workout.stats.average_rpe)}</div></div>${badge(workout.status)}</div>`).join('')}</div>` : empty('Aucune séance')}</section>`;
 }
 
 async function renderMetrics() {
-  setActive('sport');
+  setActive('metrics');
   const metrics = await api('/metrics');
   app.innerHTML = `${pageHead('Sport', 'Suivi physique facultatif', 'La pesée n’est pas obligatoire. Photos et mensurations restent locales.')}
     <div class="grid two"><section class="card"><h2>Nouvelle mesure</h2><form data-form="metrics" class="form-grid">${field('Date', 'measured_on', isoToday(), { type: 'date', required: true })}${field('Poids (facultatif)', 'weight_kg', '', { type: 'number', step: '0.1' })}${field('Tour de taille', 'waist_cm', '', { type: 'number', step: '0.1' })}${field('Tour de poitrine', 'chest_cm', '', { type: 'number', step: '0.1' })}${field('Tour de hanches', 'hips_cm', '', { type: 'number', step: '0.1' })}${field('Tour de bras', 'arm_cm', '', { type: 'number', step: '0.1' })}${field('Tour de cuisse', 'thigh_cm', '', { type: 'number', step: '0.1' })}${textArea('Notes', 'notes')}<div class="full"><button class="button" type="submit">Enregistrer</button></div></form></section>
@@ -385,9 +435,9 @@ async function renderMetrics() {
 }
 
 async function renderEquipment() {
-  setActive('sport');
+  setActive('equipment');
   const data = await api('/equipment');
-  app.innerHTML = `${pageHead('Sport', 'Matériel', 'Le kit total ne doit pas dépasser 20 kg. Les charges impossibles sont refusées.')}
+  app.innerHTML = `${pageHead('Sport', 'Matériel', `Le kit total ne doit pas dépasser ${formatNumber(data.summary.declared_total_kit_kg, 1)} kg. Les charges impossibles sont refusées.`)}
     <div class="grid two"><section class="card"><h2>Ajouter un élément</h2><form data-form="equipment" class="form-grid">${field('Nom', 'name', '', { required: true })}${selectField('Type', 'kind', 'dumbbell', ['barbell', 'dumbbell', 'kettlebell', 'plate', 'pull-up-bar', 'bodyweight'])}${field('Poids unitaire (kg)', 'unit_weight_kg', '', { type: 'number', min: 0, step: '0.5' })}${field('Quantité', 'quantity', 1, { type: 'number', min: 1 })}${textArea('Notes', 'notes')}<div class="field full"><label>Assemblage possible avec ces éléments</label><div class="actions"><label class="checkbox"><input type="checkbox" name="assembly_kinds" value="barbell"> Barre</label><label class="checkbox"><input type="checkbox" name="assembly_kinds" value="dumbbell"> Haltères</label><label class="checkbox"><input type="checkbox" name="assembly_kinds" value="kettlebell"> Kettlebell</label></div></div><div class="full"><button class="button" type="submit">Ajouter</button></div></form></section>
     <section class="card"><h2>Résumé</h2><div class="metric">${formatNumber(data.summary.recorded_total_kg, 1)} / ${formatNumber(data.summary.declared_total_kit_kg, 1)} kg<small>Total configuré / kit déclaré</small></div><p class="${data.summary.exceeds_declared_total ? 'danger' : 'muted'}">${data.summary.exceeds_declared_total ? 'Le total configuré dépasse le kit déclaré.' : data.summary.configuration_complete ? 'Configuration exploitable pour les programmes.' : 'Configurez le matériel avant de générer un programme.'}</p><p class="small muted">${esc(data.summary.load_basis || '')}</p></section></div>
     <section class="card" style="margin-top:18px"><h2>Éléments</h2>${data.items.length ? `<div class="table-wrap"><table><thead><tr><th>Nom</th><th>Type</th><th>Poids unitaire</th><th>Quantité</th></tr></thead><tbody>${data.items.map(item => `<tr><td>${esc(item.name)}</td><td>${esc(item.kind)}${item.assembly_kinds?.length ? `<div class="row-sub">Assemblage : ${esc(item.assembly_kinds.join(', '))}</div>` : ''}</td><td>${formatNumber(item.unit_weight_kg)} kg</td><td>${item.quantity}</td></tr>`).join('')}</tbody></table></div>` : empty('Aucun élément configuré')}</section>`;
@@ -428,11 +478,13 @@ function renderLogin() {
 
 async function router() {
   const { parts, params } = parseHash();
-  const [section, subsection, identifier] = parts;
+  const [section, subsection, identifier, action] = parts;
   try {
     if (section === 'dashboard') return await renderDashboard();
     if (section === 'nutrition' && (!subsection || subsection === 'index')) return await renderNutrition();
     if (section === 'nutrition' && subsection === 'recipes' && identifier === 'new') return await renderRecipeForm();
+    if (section === 'nutrition' && subsection === 'recipes' && identifier && (action === 'view' || params.get('view') === '1')) return await renderRecipeDetail(identifier);
+    if (section === 'nutrition' && subsection === 'recipes' && identifier && (action === 'edit' || params.get('edit') === '1')) return await renderRecipeForm(identifier);
     if (section === 'nutrition' && subsection === 'recipes' && identifier) return await renderRecipeForm(identifier);
     if (section === 'nutrition' && subsection === 'recipes') return await renderRecipes();
     if (section === 'nutrition' && subsection === 'foods' && identifier) return await renderFoodForm(identifier);
@@ -534,6 +586,9 @@ async function handleForm(form) {
     const result = await api('/auth/login', { method: 'POST', json: data });
     state.csrf = result.csrf_token;
     sessionStorage.setItem('comida_csrf', state.csrf);
+  } else if (type === 'history-filter') {
+    location.hash = `#/sport/history?exercise=${encodeURIComponent(data.exercise_id || '')}`;
+    return;
   } else if (type === 'recipe-search') {
     const favorite = bool(form, 'favorite') ? '&favorite=1' : '';
     location.hash = `#/nutrition/recipes?q=${encodeURIComponent(data.q || '')}${favorite}`;
@@ -572,6 +627,15 @@ document.addEventListener('click', async event => {
     } else if (action === 'validate-meal') {
       await api(`/menu/items/${button.dataset.id}/validate`, { method: 'POST' });
       notify('Repas validé et stocks déduits lorsque possible');
+      await router();
+    } else if (action === 'preset-slot') {
+      const form = document.querySelector('form[data-form="slot"]');
+      form.elements.slot_key.value = button.dataset.key;
+      form.elements.label.value = button.dataset.label;
+      form.elements.time.value = button.dataset.time;
+    } else if (action === 'toggle-slot') {
+      await api(`/menu/slots/${button.dataset.id}`, { method: 'PUT', json: { day_of_week: Number(button.dataset.day), slot_key: button.dataset.key, label: button.dataset.label, time: button.dataset.time || null, enabled: button.dataset.enabled === '1' } });
+      notify(button.dataset.enabled === '1' ? 'Créneau activé' : 'Créneau désactivé');
       await router();
     } else if (action === 'delete-slot') {
       if (!confirm('Retirer ce créneau ?')) return;
