@@ -19,6 +19,12 @@ Aucune IA, aucun service cloud obligatoire, aucune compilation Node.js et aucune
 5. Les photos et fichiers utilisateur sont servis depuis `/api/files/` avec contrôle du chemin.
 6. Le planificateur de sauvegarde utilise un thread daemon et l'API de sauvegarde SQLite.
 
+## Navigation SPA
+
+- `#/nutrition/recipes/:id/view` affiche la lecture d’une recette ; `#/nutrition/recipes/:id/edit` ouvre sa modification. Les aliases `?view=1` et `?edit=1` sont acceptés, et l’ancienne URL `#/nutrition/recipes/:id` reste celle de la modification.
+- `#/nutrition/batch`, `#/sport/metrics` et `#/sport/equipment` sont accessibles depuis la sidebar et les tableaux de bord.
+- Les anciennes URLs de navigation restent fonctionnelles. Les graphiques d’historique utilisent les séries déjà enregistrées, sans calcul physiologique supplémentaire.
+
 ## Arborescence
 
 ```text
