@@ -1,28 +1,31 @@
 # Sources et licences
 
-Contrôles documentaires effectués le 28 décembre 2026. Les imports seront soumis à une validation et à une traçabilité dans l'application.
+Contrôles documentaires effectués le 28 décembre 2026. Chaque enregistrement importé conserve une URL, une licence lorsque applicable, une date de consultation et un statut.
 
 ## Recettes et prix
 
 - Page Mercadona fournie : `https://info.mercadona.es/es/consejos/alimentacion/recetas/tip-tag`.
-- L'accès automatisé à cette page a été refusé par le site. Aucune recette ne sera extraite par scraping.
-- Les prix devront comporter un produit, un format, une URL ou une source identifiable, une date de consultation et un statut. À défaut, le prix sera « inconnu » ou « estimé ».
+- Le site refuse l'accès automatisé à cette page. Aucun scraping n'est effectué et aucune recette n'est inventée.
+- Cookpad n'a pas été validé pour un import automatique.
+- Les prix doivent comporter un produit précis, un format, une source, une date et un statut. À défaut : « prix inconnu » ou « estimé ».
 
 ## Exercices et médias
 
-- `yuhonas/free-exercise-db` : données JSON sous Unlicense. Le README exclut explicitement les images du domaine public ; les images ne seront pas importées depuis ce dépôt.
-- `hitmanrepo/open-exercise-illustrations` : licence CC0 1.0 pour les illustrations WebP. Le dépôt signale des illustrations générées par IA non relues par un coach ; un avertissement et un statut de vérification limité seront conservés.
-- `plataformafitness/exercises-library` : le code et les textes sont MIT, mais les médias sont soumis à des conditions Gym Visual séparées. Ces médias seront exclus.
-- `RepDB/exercise-dataset` : utilisation dans une application avec attribution, sans redistribution comme dataset et sans exploitation des animations premium.
-- `harshvishu/free-exercise-db-with-videos` : la licence MIT du dépôt ne suffit pas à valider les droits des vidéos ; celles-ci seront exclues sans autorisation explicite.
+- `yuhonas/free-exercise-db` : données JSON sous **Unlicense**. Le README exclut explicitement les images du domaine public ; elles ne sont pas importées.
+- `hitmanrepo/open-exercise-illustrations` : **CC0 1.0** pour les illustrations WebP. Le dépôt signale des illustrations générées par IA non relues par un coach ; le statut est `partial`.
+- `plataformafitness/exercises-library` : code et textes MIT, mais médias Gym Visual soumis à des conditions séparées. Ces médias sont exclus.
+- `RepDB/exercise-dataset` : utilisation dans une application avec attribution, sans redistribution comme dataset et sans animations premium. Aucun média RepDB n'est inclus dans le seed.
+- `harshvishu/free-exercise-db-with-videos` : la licence MIT du dépôt ne suffit pas à valider les droits des vidéos ; elles sont exclues.
+
+Le seed initial contient 24 exercices et 37 images WebP. Les instructions sont en anglais. Les niveaux peuvent différer entre les sources ; le statut reste `partial`.
 
 ## Nutriments et calculs
 
-- USDA FoodData Central : la documentation indique des données sous CC0 1.0. Seuls des enregistrements identifiables seront importés.
-- Besoins énergétiques : équation de Mifflin et St Jeor, *American Journal of Clinical Nutrition*, 1990, DOI `10.1093/ajcn/51.2.241`. Le résultat sera présenté comme une estimation et non comme une mesure.
+- USDA FoodData Central : documentation accessible et données **CC0 1.0**. Seuls des enregistrements FDC identifiables peuvent être importés.
+- Mifflin et St Jeor, *American Journal of Clinical Nutrition*, 1990, DOI `10.1093/ajcn/51.2.241`. Le résultat est une estimation, pas une mesure individuelle.
 
-## Statuts prévus
+## Statuts
 
-`vérifié`, `partiellement vérifié`, `estimé`, `non vérifié`, `obsolète`, `indisponible`.
+`verified` = vérifié ; `partial` = partiellement vérifié ; `estimated` = estimé ; `unverified` = non vérifié ; `obsolete` = obsolète ; `unavailable` = indisponible.
 
-Aucun statut ne sera présenté comme une certitude lorsque la source ou la licence est incomplète.
+Aucun statut ne transforme une estimation en certitude.

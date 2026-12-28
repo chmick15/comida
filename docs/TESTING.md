@@ -1,0 +1,46 @@
+# Vérifications techniques
+
+## Commandes exécutées
+
+```bash
+python -m compileall -q app scripts
+node --check app/static/app.js
+pytest
+```
+
+Dernière exécution dans le sandbox : **21 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` avec Uvicorn (page, API et assets) et la construction d'un wheel Python contenant les 37 médias sans le dossier `data/`.
+
+Un avertissement de dépréciation concerne l'utilisation de `httpx` par `starlette.testclient`. Il ne correspond pas à un échec fonctionnel.
+
+## Couverture
+
+- conversion des unités et interdiction des conversions impossibles ;
+- Mifflin-St Jeor, macronutriments et données manquantes ;
+- arrondi déterministe des macros ;
+- création et modification des aliments, recettes et sources ;
+- recalcul des portions et nutriments ;
+- lots, mouvements, déduction FIFO et refus de stock insuffisant ;
+- exclusion des aliments interdits ;
+- génération des menus avec budget, stocks et péremptions ;
+- courses, prix et batch cooking ;
+- bibliothèque de 24 exercices et 37 médias ;
+- génération de 36 jours de programme sur 12 semaines ;
+- enregistrement des séries, volume et progression ;
+- refus des charges impossibles et des charges nulles incompatibles ;
+- mensurations et photos locales ;
+- valeur du stock, prix au kg/litre et alternatives ;
+- persistance après redémarrage sans duplication du seed ;
+- sauvegarde, vérification, restauration, rétention et démarrage du planificateur ;
+- refus d'une archive corrompue sans remplacement des données ;
+- en-têtes de sécurité, authentification réseau local simulée, cookie et CSRF ;
+- service de la coque SPA.
+
+## Vérifications non exécutées
+
+- accès physique depuis un téléphone ou une tablette ;
+- test sur macOS ;
+- test navigateur automatisé ou inspection visuelle ;
+- import réseau en production depuis Mercadona ou Cookpad ;
+- test de charge du serveur ou de nombreuses connexions simultanées.
+
+Ces limites ne sont pas présentées comme des réussites.
