@@ -2,6 +2,8 @@ import json
 import sqlite3
 from pathlib import Path
 
+from .content_seed import seed_content
+
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 SEED_PATH = Path(__file__).parent / "seed" / "exercises.json"
 
@@ -93,6 +95,7 @@ def init_db(path: Path) -> None:
             if not connection.execute("SELECT 1 FROM app_meta WHERE key = 'seed_exercises_loaded'").fetchone() and SEED_PATH.exists():
                 seed_exercises(connection, json.loads(SEED_PATH.read_text()))
                 connection.execute("INSERT INTO app_meta (key, value) VALUES ('seed_exercises_loaded', '1')")
+        seed_content(connection)
         connection.commit()
     finally:
         connection.close()

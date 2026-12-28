@@ -6,7 +6,7 @@ Application web personnelle, locale et privée pour gérer la nutrition et l'ent
 
 Le backend, la base SQLite, l'interface responsive, la bibliothèque d'exercices sourcée et les sauvegardes sont implémentés. Les tests automatisés sont exécutés dans le sandbox de développement.
 
-La base de production ne contient pas de recettes, de prix ou de nutriments fictifs. Elle initialise uniquement les réglages, le registre de sources et 24 exercices réellement sourcés avec 37 illustrations WebP CC0.
+La base ne contient aucun prix ou nutriment fictif. Elle initialise les réglages, le registre de sources, 24 exercices avec 37 illustrations WebP CC0 et 8 GIF CC0, 3 recettes consultées manuellement avec adaptations explicites, et un programme Full Body de 12 semaines si les tables correspondantes sont vides. Les imports sont additifs et idempotents ; ils ne modifient pas le profil, les réglages ou le matériel existants.
 
 ## Fonctionnalités implémentées
 
@@ -17,6 +17,7 @@ La base de production ne contient pas de recettes, de prix ou de nutriments fict
 - Courses déduites des stocks, formats, prix sourcés, alternatives et distinction dépense/coût consommé.
 - Batch cooking avec optimisation déterministe du temps et des ingrédients communs.
 - Bibliothèque d'exercices, médias locaux avec licence, kit modulaire avec disques assemblables et programmes Full Body ou Upper/Lower.
+- Contenu de départ sourcé : 3 recettes avec URL, date, adaptations et statuts, 8 animations GIF CC0 et un Full Body débutant de 12 semaines avec semaine de récupération.
 - Séance interactive mobile, séries, charges, RPE, qualité, repos et interruption/reprise.
 - Historique, volume, répétitions, progression rule-based et suivi physique facultatif.
 - Sauvegardes quotidiennes locales, vérification SHA-256 et restauration contrôlée.
@@ -74,13 +75,13 @@ Ce mode n'a pas été testé sur un téléphone physique dans le sandbox.
 ## Premier usage
 
 1. Renseigner le profil et les paramètres Nutrition/Sport.
-2. Ajouter des aliments avec leurs valeurs nutritionnelles et leur source.
-3. Ajouter des recettes avec URL, date de consultation, ingrédients et adaptations.
+2. Compléter les aliments avec leurs valeurs nutritionnelles et leur source ; les aliments techniques du seed restent `unverified` et sans nutriments.
+3. Consulter les 3 recettes de départ, leurs URL, leurs adaptations et leurs ingrédients non liés. Les unités en cuillères, tasses ou unités sources ne sont pas converties.
 4. Configurer les lots de stocks et les prix avec leur format et leur source.
-5. Configurer précisément le kit de 20 kg dans `Sport > Matériel` et l'incrément de progression.
-6. Générer un menu ou un programme.
+5. Configurer précisément le kit dans `Sport > Matériel`, notamment les assemblages d’haltères, avant d'enregistrer une série avec charge externe. Les charges du programme de départ ne sont pas devinées.
+6. Générer un menu ou personnaliser le programme de 12 semaines.
 
-Les recettes et prix ne sont pas inventés pour remplir la base. Sans recette compatible, la génération de menu signale l'absence de données au lieu d'en créer.
+Les recettes et prix ne sont pas inventés pour remplir la base. Le falafel CestaChef n'est pas importé parce que les étiquettes du houmous et du pain pita ne sont pas vérifiées pour l'exclusion du lait de vache. Sans recette compatible, la génération de menu signale l'absence de données au lieu d'en créer.
 
 ## Sauvegardes et restauration
 
@@ -115,7 +116,7 @@ node --check app/static/app.js
 pytest
 ```
 
-Résultat de la dernière exécution dans le sandbox : **24 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` et la validation du wheel Python (37 médias inclus, données locales exclues). Un avertissement de dépréciation du client de test Starlette reste affiché ; il ne masque pas d'échec.
+Résultat de la dernière exécution dans le sandbox : **27 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` et la validation du wheel Python (45 médias dont 8 GIF inclus, données locales exclues). Un avertissement de dépréciation du client de test Starlette reste affiché ; il ne masque pas d'échec.
 
 Les tests couvrent les calculs, les API, les stocks, les menus, les courses, les programmes, les séances, le matériel, la persistance, les sauvegardes, la corruption et la restauration. Voir [docs/TESTING.md](docs/TESTING.md).
 
@@ -127,7 +128,7 @@ app/
 ├── sport/           règles et API Sport
 ├── templates/       coque HTML de l'application
 ├── static/          CSS, JavaScript et médias CC0
-├── seed/            exercices sourcés
+├── seed/            exercices, recettes, GIF et programme sourcés
 ├── schema.sql       schéma SQLite
 ├── domain.py        calculs déterministes
 ├── backups.py       sauvegardes et restauration
@@ -140,7 +141,7 @@ data/                données d'exécution, exclu de Git
 
 ## Sources et licences
 
-Les sources sont documentées dans [docs/sources.md](docs/sources.md). Les textes d'exercices sont Unlicense ; les illustrations incluses sont CC0. Les images au droit incertain, les vidéos et les médias Gym Visual/RepDB premium ne sont pas inclus.
+Les sources sont documentées dans [docs/sources.md](docs/sources.md). Les textes d'exercices sont Unlicense ; les illustrations WebP et les 8 GIF inclus sont CC0. Les recettes de départ sont des consultations manuelles avec instructions reformulées et statut `partial`, pas un import automatique validé. Les images au droit incertain, les vidéos et les médias Gym Visual/RepDB premium ne sont pas inclus.
 
 Mercadona refuse l'accès automatisé à la page fournie. Aucun scraping n'est effectué. Les recettes et prix Mercadona/Cookpad doivent être saisis manuellement avec leur source et leur date.
 
@@ -148,10 +149,11 @@ Mercadona refuse l'accès automatisé à la page fournie. Aucun scraping n'est e
 
 - Aucun test physique sur téléphone, tablette ou Mac n'a été effectué dans le sandbox.
 - Aucun test navigateur automatisé ou test visuel n'a été effectué ; la syntaxe JavaScript est vérifiée.
-- La bibliothèque initiale contient 24 exercices et des images fixes WebP, pas de GIF ni de vidéo.
-- Les illustrations CC0 sont générées par IA et non relues par un coach ; elles sont marquées « partiellement vérifié ».
-- Les instructions initiales sont en anglais et leurs niveaux peuvent différer entre les deux sources ; le statut reste partiel.
-- Aucun import automatique de recettes ou de prix Mercadona/Cookpad.
+- La bibliothèque contient 24 exercices, 37 images WebP fixes et 8 GIF CC0 ; les 16 autres exercices n'ont pas de GIF et ne font pas partie du programme de départ. Aucune vidéo n'est incluse.
+- Les illustrations WebP CC0 sont générées par IA et non relues par un coach ; les GIF CC0 du dépôt Open Exercise Animations ne sont pas relus par un coach non plus. Ils sont marqués « partiellement vérifié » et fournis comme guides visuels.
+- Les instructions initiales sont en anglais et leurs niveaux peuvent différer entre les sources ; le statut reste partiel.
+- Les 3 recettes de départ sont partiellement vérifiées, avec adaptations et ingrédients non liés ; leurs nutriments et prix ne sont pas calculés tant que les données sources correspondantes ne sont pas renseignées.
+- Aucun import automatique de recettes ou de prix Mercadona/Cookpad/CestaChef/Lavender & Macarons.
 - Les besoins caloriques sont des estimations, pas des mesures physiologiques.
 - Les conversions entre masse, volume et unités ne sont pas inventées.
 - Les données de production doivent être saisies ou importées depuis des sources validées.

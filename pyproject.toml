@@ -33,6 +33,7 @@ app = [
   "static/*.css",
   "static/*.js",
   "static/media/exercises/*/*.webp",
+  "static/media/exercises/*/*.gif",
 ]
 
 [tool.pytest.ini_options]

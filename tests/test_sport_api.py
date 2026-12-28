@@ -28,7 +28,7 @@ def configure_equipment(client):
 def test_sport_workflow(client):
     exercises = client.get("/api/exercises").json()
     assert len(exercises) == 24
-    assert sum(len(exercise["media"]) for exercise in exercises) == 37
+    assert sum(len(exercise["media"]) for exercise in exercises) == 45
     configure_equipment(client)
     response = client.post(
         "/api/programs",

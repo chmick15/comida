@@ -6,8 +6,14 @@ Contrôles documentaires effectués le 28 décembre 2026. Chaque enregistrement 
 
 - Page Mercadona fournie : `https://info.mercadona.es/es/consejos/alimentacion/recetas/tip-tag`.
 - Le site refuse l'accès automatisé à cette page. Aucun scraping n'est effectué et aucune recette n'est inventée.
-- Cookpad n'a pas été validé pour un import automatique.
-- Les prix doivent comporter un produit précis, un format, une source, une date et un statut. À défaut : « prix inconnu » ou « estimé ».
+- Trois recettes de départ sont consultées manuellement le 28 décembre 2026 et conservent leur URL, leur date et leur statut `partial` :
+  - [Porridge sans lait — Lavender & Macarons](https://www.lavenderandmacarons.com/3-minute-healthy-oatmeal-recipe-without-milk/) ;
+  - [Riz sauté aux légumes — CestaChef](https://www.cestachef.es/recetas/fried-rice-de-verduras) ;
+  - [Guiso de lentilles — Cookpad](https://cookpad.com/es/recetas/12513225-guiso-de-lentejas-garbanzos-arroz-y-verduras-vegano).
+- Les instructions sont reformulées en français et les adaptations sont explicites. Il ne s'agit pas d'un import automatique validé ; les droits de réutilisation de ces pages ne sont pas présumés.
+- Les unités en cuillères à soupe, tasses ou unités sources ne sont pas converties. Les nutriments et prix affichés par les sources ne sont pas copiés dans les calculs.
+- Le falafel CestaChef n'est pas retenu : les étiquettes du houmous et du pain pita ne sont pas vérifiées pour l'exclusion du lait de vache.
+- Cookpad, CestaChef et Lavender & Macarons ne sont pas importés automatiquement. Les prix doivent comporter un produit précis, un format, une source, une date et un statut. À défaut : « prix inconnu » ou « estimé ».
 
 ## Exercices et médias
 
@@ -16,8 +22,13 @@ Contrôles documentaires effectués le 28 décembre 2026. Chaque enregistrement 
 - `plataformafitness/exercises-library` : code et textes MIT, mais médias Gym Visual soumis à des conditions séparées. Ces médias sont exclus.
 - `RepDB/exercise-dataset` : utilisation dans une application avec attribution, sans redistribution comme dataset et sans animations premium. Aucun média RepDB n'est inclus dans le seed.
 - `harshvishu/free-exercise-db-with-videos` : la licence MIT du dépôt ne suffit pas à valider les droits des vidéos ; elles sont exclues.
+- `alejacre/open-exercise-animations` : **CC0 1.0** pour les médias et MIT pour le code. Huit GIF sont inclus pour les exercices du programme de départ. Le dépôt indique qu'aucun coach ou physiothérapeute n'a relu la technique ; les animations sont des guides visuels avec statut `partial`, pas une validation médicale ou sportive.
 
-Le seed initial contient 24 exercices et 37 images WebP. Les instructions sont en anglais. Les niveaux peuvent différer entre les sources ; le statut reste `partial`.
+Le seed contient 24 exercices, 37 images WebP et 8 GIF, soit 45 médias. Les instructions sont en anglais. Les niveaux peuvent différer entre les sources ; le statut reste `partial`.
+
+## Programme de départ
+
+Le programme Full Body débutant comprend 12 semaines, 3 séances de 45 minutes et une semaine 9 de récupération. Il utilise uniquement du poids du corps ou des haltères et des exercices pour lesquels un GIF CC0 est présent. Les charges externes sont `NULL` jusqu'à la configuration du kit ; les accessoires non pesés sont exclus. La progression porte sur les séries, les répétitions ou la durée de maintien, sans augmentation automatique de charge externe.
 
 ## Nutriments et calculs
 

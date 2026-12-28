@@ -1,0 +1,49 @@
+{
+  "name": "Full Body débutant — 12 semaines",
+  "organization": "full_body",
+  "weeks": 12,
+  "days_per_week": 3,
+  "session_minutes": 45,
+  "level": "beginner",
+  "weekdays": [0, 2, 4],
+  "day_templates": [
+    {
+      "name": "Full Body A",
+      "exercises": [
+        {"external_id": "Bodyweight_Squat", "load_kg": 0, "notes": "Poids du corps ; aucune charge externe."},
+        {"external_id": "Pushups", "load_kg": 0, "notes": "Poids du corps ; aucune charge externe."},
+        {"external_id": "Bent_Over_Two-Dumbbell_Row", "load_kg": null, "notes": "Charge haltère à déterminer après configuration du kit ; accessoires non pesés exclus."},
+        {"external_id": "Butt_Lift_Bridge", "load_kg": 0, "notes": "Poids du corps ; aucune charge externe."},
+        {"external_id": "Plank", "load_kg": 0, "notes": "Valeur en secondes de maintien, pas en répétitions."}
+      ]
+    },
+    {
+      "name": "Full Body B",
+      "exercises": [
+        {"external_id": "Dumbbell_Lunges", "load_kg": null, "notes": "Charge haltère à déterminer après configuration du kit ; accessoires non pesés exclus."},
+        {"external_id": "Side_Lateral_Raise", "load_kg": null, "notes": "Charge haltère à déterminer après configuration du kit ; accessoires non pesés exclus."},
+        {"external_id": "Dumbbell_Bicep_Curl", "load_kg": null, "notes": "Charge haltère à déterminer après configuration du kit ; accessoires non pesés exclus."},
+        {"external_id": "Bent_Over_Two-Dumbbell_Row", "load_kg": null, "notes": "Charge haltère à déterminer après configuration du kit ; accessoires non pesés exclus."},
+        {"external_id": "Butt_Lift_Bridge", "load_kg": 0, "notes": "Poids du corps ; aucune charge externe."}
+      ]
+    },
+    {
+      "name": "Full Body C",
+      "exercises": [
+        {"external_id": "Bodyweight_Squat", "load_kg": 0, "notes": "Poids du corps ; aucune charge externe."},
+        {"external_id": "Pushups", "load_kg": 0, "notes": "Poids du corps ; aucune charge externe."},
+        {"external_id": "Bent_Over_Two-Dumbbell_Row", "load_kg": null, "notes": "Charge haltère à déterminer après configuration du kit ; accessoires non pesés exclus."},
+        {"external_id": "Side_Lateral_Raise", "load_kg": null, "notes": "Charge haltère à déterminer après configuration du kit ; accessoires non pesés exclus."},
+        {"external_id": "Plank", "load_kg": 0, "notes": "Valeur en secondes de maintien, pas en répétitions."}
+      ]
+    }
+  ],
+  "progression": [
+    {"weeks": [1, 2], "sets": 2, "reps_min": 8, "reps_max": 10, "rest_seconds": 90, "plank_reps_min": 20, "plank_reps_max": 30},
+    {"weeks": [3, 4], "sets": 3, "reps_min": 8, "reps_max": 12, "rest_seconds": 90, "plank_reps_min": 30, "plank_reps_max": 45},
+    {"weeks": [5, 6], "sets": 3, "reps_min": 10, "reps_max": 12, "rest_seconds": 90, "plank_reps_min": 30, "plank_reps_max": 45},
+    {"weeks": [7, 8], "sets": 3, "reps_min": 12, "reps_max": 15, "rest_seconds": 90, "plank_reps_min": 30, "plank_reps_max": 45},
+    {"weeks": [9], "sets": 2, "reps_min": 8, "reps_max": 10, "rest_seconds": 120, "plank_reps_min": 20, "plank_reps_max": 30},
+    {"weeks": [10, 11, 12], "sets": 3, "reps_min": 12, "reps_max": 15, "rest_seconds": 90, "plank_reps_min": 45, "plank_reps_max": 60}
+  ]
+}

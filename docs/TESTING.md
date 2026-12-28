@@ -8,7 +8,7 @@ node --check app/static/app.js
 pytest
 ```
 
-Dernière exécution dans le sandbox : **24 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` avec Uvicorn (page, API et assets) et la construction d'un wheel Python contenant les 37 médias sans le dossier `data/`.
+Dernière exécution dans le sandbox : **27 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` avec Uvicorn (page, API, 3 recettes, programme de 36 jours et GIF) et la construction d'un wheel Python contenant les 45 médias dont 8 GIF, les seeds JSON et sans le dossier `data/`.
 
 Un avertissement de dépréciation concerne l'utilisation de `httpx` par `starlette.testclient`. Il ne correspond pas à un échec fonctionnel.
 
@@ -25,7 +25,10 @@ Un avertissement de dépréciation concerne l'utilisation de `httpx` par `starle
 - exclusion des aliments interdits ;
 - génération des menus avec budget, stocks et péremptions ;
 - courses, prix et batch cooking ;
-- bibliothèque de 24 exercices et 37 médias ;
+- bibliothèque de 24 exercices et 45 médias dont 8 GIF CC0 ;
+- 3 recettes sourcées avec adaptations, absence de nutriments/prix inventés et falafel exclu pour étiquettes non vérifiées ;
+- programme de départ de 12 semaines, GIF obligatoires, charges externes `null` et progression avec semaine de récupération ;
+- migration additive d'une base existante sans réinitialiser le profil, le matériel ou les données utilisateur ;
 - génération de 36 jours de programme sur 12 semaines ;
 - enregistrement des séries, volume et progression ;
 - refus des charges impossibles et des charges nulles incompatibles ;

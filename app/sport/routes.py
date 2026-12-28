@@ -548,6 +548,23 @@ def read_progression(exercise_id: int, reps_min: int = Query(default=8, gt=0), r
     current_weight = sessions[-1][-1]["weight_kg"] if sessions and sessions[-1] else 0.0
     summary = get_equipment_summary(connection)
     max_load = exercise_load_limit(parse_json_fields(exercise, ["primary_muscles"]), summary)
+    required_equipment = {item for item in exercise["equipment"].split(",") if item and item != "bodyweight"}
+    if required_equipment and max_load is None:
+        return {
+            "exercise_id": exercise_id,
+            "weight_kg": None,
+            "reason": "Matériel non configuré ou charge maximale inconnue ; charge à déterminer",
+            "sessions": len(sessions),
+            "max_load_kg": None,
+        }
+    if required_equipment - {"pull-up-bar"} and not sessions:
+        return {
+            "exercise_id": exercise_id,
+            "weight_kg": None,
+            "reason": "Charge initiale à déterminer avec le matériel configuré ; aucune charge externe présumée",
+            "sessions": 0,
+            "max_load_kg": max_load,
+        }
     settings = get_sport_settings(connection)
     increment = settings["progression_increment_kg"]
     if increment is None:
