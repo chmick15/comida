@@ -298,7 +298,18 @@ async function renderShopping() {
   app.innerHTML = `${pageHead('Nutrition', 'Courses', 'Les stocks sont déduits. Les prix inconnus ne sont jamais inventés.', `<a class="button ghost" href="#/nutrition/menu?week=${week}">Modifier le menu</a>`)}
     <div class="grid four"><div class="card"><div class="metric">${formatNumber(shopping.estimated_spend, 2)} €<small>Dépense prévisionnelle connue</small></div></div><div class="card"><div class="metric">${shopping.unknown_prices}<small>Prix inconnus</small></div></div><div class="card"><div class="metric">${formatNumber(shopping.consumed_cost, 2)} €<small>Coût consommé estimé</small></div></div><div class="card"><div class="metric">${formatNumber(shopping.stock_value, 2)} €<small>Valeur du stock restant</small></div></div></div>
     <section class="card" style="margin-top:18px"><h2>Liste de courses · ${formatDate(week)}</h2>${shopping.items.length ? `<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Besoin</th><th>Stock</th><th>À acheter</th><th>Coût</th></tr></thead><tbody>${shopping.items.map(item => `<tr><td>${item.food_id ? `<label class="checkbox"><input type="checkbox" data-shopping-check data-week="${week}" data-food-id="${item.food_id}" ${checkedFoods.has(item.food_id) ? 'checked' : ''}> ${esc(item.name)}</label>` : esc(item.name)}</td><td>${formatNumber(item.needed, 3)} ${esc(item.unit)}</td><td>${formatNumber(item.in_stock, 3)} ${esc(item.unit)}</td><td>${item.packages !== null ? `${item.packages} format(s)` : `${formatNumber(item.to_buy, 3)} ${esc(item.unit)}`}</td><td>${item.estimated_cost === null ? badge('unavailable') : `${formatNumber(item.estimated_cost, 2)} €`}${item.alternatives?.length ? `<details class="details"><summary>Alternatives</summary>${item.alternatives.map(alternative => `<div class="row-sub">${esc(alternative.product_name)} · ${formatNumber(alternative.package_price, 2)} € · ${formatNumber(alternative.price_per_kg_or_l, 2)} €/kg ou l · <a href="${esc(alternative.source_url)}" target="_blank" rel="noopener noreferrer">source</a></div>`).join('')}</details>` : ''}</td></tr>`).join('')}</tbody></table></div>` : empty('Le menu ne contient aucun ingrédient')}</section>
-    <details class="card details"><summary>Ajouter un prix sourcé</summary><form data-form="price" class="form-grid" style="margin-top:18px">${selectField('Aliment', 'food_id', foods[0]?.id || '', foods.map(food => [food.id, food.name]))}${field('Produit précis', 'product_name', '', { required: true })}${field('Marque', 'brand')}${field('Format', 'format_qty', '', { type: 'number', step: '0.001' })}${selectField('Unité du format', 'format_unit', 'g', ['g', 'kg', 'ml', 'l', 'unit'])}${field('Prix du format', 'package_price', '', { type: 'number', min: 0, step: '0.01', required: true })}${field('URL de la source', 'source_url', '', { required: true })}${field('Date de consultation', 'consulted_on', isoToday(), { type: 'date', required: true })}${selectField('Statut', 'status', 'verified', Object.entries(statusLabels))}<div class="full"><button class="button" type="submit">Enregistrer le prix</button></div></form></details>`;
+    <details class="card details"><summary>Ajouter un prix sourcé</summary><form data-form="price" class="form-grid" style="margin-top:18px">${selectField('Aliment', 'food_id', foods[0]?.id || '', foods.map(food => [food.id, food.name]))}${field('Produit précis', 'product_name', '', { required: true })}${field('Marque', 'brand')}${field('Format', 'format_qty', '', { type: 'number', step: '0.001' })}${selectField('Unité du format', 'format_unit', 'g', ['g', 'kg', 'ml', 'l', 'unit'])}${field('Prix du format', 'package_price', '', { type: 'number', min: 0, step: '0.01', required: true })}${field('URL de la source', 'source_url', '', { required: true })}${field('Date de consultation', 'consulted_on', isoToday(), { type: 'date', required: true })}${selectField('Statut', 'status', 'verified', Object.entries(statusLabels))}<div class="full"><button class="button" type="submit">Enregistrer le prix</button></div></form></details>
+    <details class="card details"><summary>Importer un fichier local CSV/JSON</summary>
+      <form data-form="mercadona-import" class="form-grid" style="margin-top:18px">
+        <p class="small muted full">Aucune connexion réseau. Les aliments doivent déjà exister dans l’application.</p>
+        <div class="field full"><label for="mercadona-file">Fichier CSV ou JSON</label><input id="mercadona-file" name="file" type="file" accept=".csv,.json" required></div>
+        ${field('Source URL par défaut', 'source_url', '', { full: true })}
+        ${field('Date de consultation par défaut', 'consulted_on', isoToday(), { type: 'date' })}
+        ${selectField('Statut par défaut', 'status', 'partial', Object.entries(statusLabels))}
+        <div class="full"><button class="button" type="submit">Importer localement</button></div>
+      </form>
+      <p class="small muted">Colonnes CSV : <code>food, product_name, brand, format_qty, format_unit, package_price, source_url, consulted_on, status</code>. Le JSON accepte un tableau ou une clé <code>prices</code>. Les valeurs de ligne sont prioritaires sur les valeurs par défaut.</p>
+    </details>`;
 }
 
 async function renderBatch() {
@@ -554,6 +565,11 @@ async function handleForm(form) {
     await api(`/menu/slots?week_start=${form.dataset.week}`, { method: 'POST', json: { ...data, day_of_week: Number(data.day_of_week), enabled: bool(form, 'enabled') } });
   } else if (type === 'menu-item') {
     await api(`/menu/items/${id}`, { method: 'PUT', json: { recipe_id: Number(data.recipe_id), portions: Number(data.portions) } });
+  } else if (type === 'mercadona-import') {
+    const result = await api('/imports/mercadona/prices', { method: 'POST', body: new FormData(form) });
+    notify(`${result.imported} prix importé(s), ${result.duplicates} doublon(s) ignoré(s)`);
+    await router();
+    return;
   } else if (type === 'price') {
     await api('/prices', { method: 'POST', json: { ...data, food_id: Number(data.food_id), format_qty: num(data.format_qty), package_price: Number(data.package_price) } });
   } else if (type === 'batch') {

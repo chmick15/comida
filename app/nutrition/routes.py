@@ -1,9 +1,10 @@
 import sqlite3
 from datetime import date
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 
 from ..dependencies import get_db
+from ..mercadona_import import MAX_IMPORT_BYTES, ImportFileTooLarge, import_mercadona_prices
 from ..domain import (
     calculate_needs,
     convert_quantity,
@@ -688,6 +689,30 @@ def create_price(payload: PriceIn, connection=Depends(get_db)):
             ),
         )
     return require_row(connection.execute("SELECT * FROM prices WHERE id = ?", (cursor.lastrowid,)).fetchone())
+
+
+@router.post("/imports/mercadona/prices")
+async def import_mercadona_prices_route(
+    file: UploadFile = File(...),
+    source_url: str | None = Form(None),
+    consulted_on: str | None = Form(None),
+    status: str = Form("partial"),
+    connection=Depends(get_db),
+):
+    content = await file.read(MAX_IMPORT_BYTES + 1)
+    try:
+        return import_mercadona_prices(
+            connection,
+            file.filename or "",
+            content,
+            default_source_url=source_url or None,
+            default_consulted_on=consulted_on or None,
+            default_status=status or "partial",
+        )
+    except ImportFileTooLarge as error:
+        raise HTTPException(status_code=413, detail=str(error)) from error
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
 
 
 @router.get("/shopping")

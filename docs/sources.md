@@ -14,6 +14,7 @@ Contrôles documentaires effectués le 28 décembre 2026. Chaque enregistrement 
 - Les unités en cuillères à soupe, tasses ou unités sources ne sont pas converties. Les nutriments et prix affichés par les sources ne sont pas copiés dans les calculs.
 - Le falafel CestaChef n'est pas retenu : les étiquettes du houmous et du pain pita ne sont pas vérifiées pour l'exclusion du lait de vache.
 - Cookpad, CestaChef et Lavender & Macarons ne sont pas importés automatiquement. Les prix doivent comporter un produit précis, un format, une source, une date et un statut. À défaut : « prix inconnu » ou « estimé ».
+- L’import local CSV/JSON des prix Mercadona est disponible dans `Nutrition > Courses`, sans appel réseau. Voir [docs/MERCADONA_IMPORT.md](MERCADONA_IMPORT.md). L’API non officielle et les services de scraping ne sont pas utilisés.
 
 ## Exercices et médias
 
