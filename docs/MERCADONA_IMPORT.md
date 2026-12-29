@@ -69,3 +69,5 @@ Le budget hebdomadaire reste configurable dans les paramètres Nutrition, avec l
 ## API locale
 
 Le endpoint `POST /api/imports/mercadona/prices` attend un upload multipart avec le champ `file` et les champs facultatifs `source_url`, `consulted_on` et `status`. Il ne contient aucune logique d’appel sortant.
+
+Pour une saisie interactive produit par produit, avec confirmation manuelle de l’existence et URL d’image, voir [TERMINAL_ENTRY.md](TERMINAL_ENTRY.md).

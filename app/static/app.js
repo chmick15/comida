@@ -264,6 +264,7 @@ async function renderFoodForm(id) {
     <form class="card form-grid three" data-form="food" data-id="${id}">${field('Nom', 'name', value.name, { required: true })}${field('Catégorie', 'category', value.category)}${selectField('Unité', 'unit', value.unit || 'g', ['g', 'kg', 'ml', 'l', 'unit'])}${selectField('Statut', 'status', value.status || 'unverified', Object.entries(statusLabels))}
       ${field('Calories / base', 'calories_kcal', value.calories_kcal, { type: 'number', step: '0.1' })}${field('Protéines / base', 'protein_g', value.protein_g, { type: 'number', step: '0.1' })}${field('Glucides / base', 'carbs_g', value.carbs_g, { type: 'number', step: '0.1' })}${field('Lipides / base', 'fat_g', value.fat_g, { type: 'number', step: '0.1' })}
       ${field('Quantité de base', 'nutrient_basis_qty', value.nutrient_basis_qty || 100, { type: 'number', step: '0.1' })}${selectField('Unité de base', 'nutrient_basis_unit', value.nutrient_basis_unit || 'g', ['g', 'kg', 'ml', 'l', 'unit'])}${selectField('Source', 'source_id', value.source_id || '', [['', 'Aucune'], ...sources.map(source => [source.id, source.name])])}
+      ${field('URL image', 'image_url', value.image_url, { full: true })}${field('Source image', 'image_source_url', value.image_source_url)}${field('Licence image', 'image_license', value.image_license)}${field('Date image', 'image_consulted_on', value.image_consulted_on, { type: 'date' })}${selectField('Statut image', 'image_status', value.image_status || '', [['', 'Non renseigné'], ...Object.entries(statusLabels)])}
       <label class="checkbox"><input type="checkbox" name="excluded" ${value.excluded ? 'checked' : ''}> Exclure cet aliment</label>${field('Raison de l’exclusion', 'exclusion_reason', value.exclusion_reason)}<div class="full actions"><button class="button" type="submit">Enregistrer</button><a class="button ghost" href="#/nutrition/stocks">Annuler</a></div></div></form>`;
 }
 
@@ -545,6 +546,7 @@ async function handleForm(form) {
   } else if (type === 'food') {
     const json = { ...data, excluded: bool(form, 'excluded'), source_id: num(data.source_id) };
     for (const key of ['calories_kcal', 'protein_g', 'carbs_g', 'fat_g', 'nutrient_basis_qty']) json[key] = num(data[key]);
+    for (const key of ['image_url', 'image_source_url', 'image_license', 'image_consulted_on', 'image_status']) json[key] = data[key] || null;
     await api(id ? `/foods/${id}` : '/foods', { method: id ? 'PUT' : 'POST', json });
   } else if (type === 'recipe') {
     const ingredients = [...form.querySelectorAll('.ingredient-row')].map(row => ({

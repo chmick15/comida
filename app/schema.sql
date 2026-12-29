@@ -74,6 +74,11 @@ CREATE TABLE IF NOT EXISTS foods (
   source_id INTEGER REFERENCES sources(id),
   status TEXT NOT NULL DEFAULT 'unverified' CHECK (status IN ('verified', 'partial', 'estimated', 'unverified', 'obsolete', 'unavailable')),
   notes TEXT,
+  image_url TEXT,
+  image_source_url TEXT,
+  image_license TEXT,
+  image_consulted_on TEXT,
+  image_status TEXT CHECK (image_status IS NULL OR image_status IN ('verified', 'partial', 'estimated', 'unverified', 'obsolete', 'unavailable')),
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

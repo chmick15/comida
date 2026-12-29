@@ -31,6 +31,14 @@ def init_db(path: Path) -> None:
         ensure_column(connection, "profile", "age_years", "INTEGER")
         ensure_column(connection, "sport_settings", "progression_increment_kg", "REAL")
         ensure_column(connection, "sport_equipment", "assembly_kinds", "TEXT NOT NULL DEFAULT '[]'")
+        for column in ("image_url", "image_source_url", "image_license", "image_consulted_on"):
+            ensure_column(connection, "foods", column, "TEXT")
+        ensure_column(
+            connection,
+            "foods",
+            "image_status",
+            "TEXT CHECK (image_status IS NULL OR image_status IN ('verified', 'partial', 'estimated', 'unverified', 'obsolete', 'unavailable'))",
+        )
         connection.execute("INSERT OR IGNORE INTO profile (id) VALUES (1)")
         connection.execute("INSERT OR IGNORE INTO nutrition_settings (id) VALUES (1)")
         connection.execute("INSERT OR IGNORE INTO sport_settings (id) VALUES (1)")

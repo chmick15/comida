@@ -16,6 +16,7 @@ La base ne contient aucun prix ou nutriment fictif. Elle initialise les réglage
 - Menus hebdomadaires avec quatre modes, exclusions alimentaires, budget, stocks et péremptions.
 - Courses déduites des stocks, formats, prix sourcés, alternatives et distinction dépense/coût consommé.
 - Import local CSV/JSON des prix Mercadona avec validation, traçabilité et déduplication, sans appel réseau.
+- Saisie terminal locale de produits, prix, images et recettes sourcées, avec import JSON atomique.
 - Batch cooking avec optimisation déterministe du temps et des ingrédients communs.
 - Bibliothèque d'exercices, médias locaux avec licence, kit modulaire avec disques assemblables et programmes Full Body ou Upper/Lower.
 - Contenu de départ sourcé : 3 recettes avec URL, date, adaptations et statuts, 8 animations GIF CC0 et un Full Body débutant de 12 semaines avec semaine de récupération.
@@ -90,6 +91,20 @@ Dans `Nutrition > Courses`, utilise **Importer un fichier local CSV/JSON** pour 
 
 Voir le [guide d’import local CSV/JSON](docs/MERCADONA_IMPORT.md) pour les formats et exemples. Aucune API Mercadona non officielle ou service de scraping n’est utilisé.
 
+## Saisie terminal locale
+
+Le script `scripts/terminal_entry.py` permet de saisir un produit avec son existence confirmée manuellement, son prix, son format et l’URL de son image, puis d’ajouter des recettes sourcées une par une ou depuis un JSON local :
+
+```bash
+source .venv/bin/activate
+export COMIDA_DATA_DIR="$HOME/Library/Application Support/comida"
+python scripts/terminal_entry.py product
+python scripts/terminal_entry.py recipe
+python scripts/terminal_entry.py import-recipes "$HOME/Documents/recettes.json"
+```
+
+Aucune page Mercadona ou Cookpad n’est consultée automatiquement. Les images sont stockées comme URL avec leur licence et leur statut, sans téléchargement automatique. Voir [docs/TERMINAL_ENTRY.md](docs/TERMINAL_ENTRY.md). Les 100+ recettes ne sont pas incluses : elles restent à consulter et saisir avec leurs sources.
+
 ## Sauvegardes et restauration
 
 Les sauvegardes sont créées au démarrage si aucune existe, puis quotidiennement à l'horaire configuré (`03:00` UTC par défaut). La rétention est de 14 versions vérifiées.
@@ -123,7 +138,7 @@ node --check app/static/app.js
 pytest
 ```
 
-Résultat de la dernière exécution dans le sandbox : **32 tests réussis**, plus un smoke test HTTP réel sur `127.0.0.1` incluant l’import CSV/JSON et la validation du wheel Python (45 médias dont 8 GIF inclus, données locales exclues). Un avertissement de dépréciation du client de test Starlette reste affiché ; il ne masque pas d'échec.
+Résultat de la dernière exécution dans le sandbox : **39 tests réussis**, plus des smoke tests réels du script terminal pour un produit et un import JSON de recette. Un avertissement de dépréciation du client de test Starlette reste affiché ; il ne masque pas d'échec. Les smoke tests HTTP et du wheel Python ont également été exécutés ; le wheel récent inclut `terminal_entry.py` et exclut `data/`.
 
 Les tests couvrent les calculs, les API, les stocks, les menus, les courses, les programmes, les séances, le matériel, la persistance, les sauvegardes, la corruption et la restauration. Voir [docs/TESTING.md](docs/TESTING.md).
 
@@ -138,11 +153,12 @@ app/
 ├── seed/            exercices, recettes, GIF et programme sourcés
 ├── schema.sql       schéma SQLite
 ├── domain.py        calculs déterministes
+├── terminal_entry.py validation et écriture des saisies terminal
 ├── backups.py       sauvegardes et restauration
 └── factory.py       configuration FastAPI et sécurité
 tests/               tests unitaires et intégration
 docs/                architecture, sources, tests et limites
-scripts/             reconstruction du seed d'exercices
+scripts/             seed d'exercices et saisie terminal locale
 data/                données d'exécution, exclu de Git
 ```
 
@@ -160,7 +176,7 @@ Mercadona refuse l'accès automatisé à la page fournie. Aucun scraping n'est e
 - Les illustrations WebP CC0 sont générées par IA et non relues par un coach ; les GIF CC0 du dépôt Open Exercise Animations ne sont pas relus par un coach non plus. Ils sont marqués « partiellement vérifié » et fournis comme guides visuels.
 - Les instructions initiales sont en anglais et leurs niveaux peuvent différer entre les sources ; le statut reste partiel.
 - Les 3 recettes de départ sont partiellement vérifiées, avec adaptations et ingrédients non liés ; leurs nutriments et prix ne sont pas calculés tant que les données sources correspondantes ne sont pas renseignées.
-- Aucun import automatique de recettes ou de prix Mercadona/Cookpad/CestaChef/Lavender & Macarons. L’import CSV/JSON des prix Mercadona est local et manuel.
+- Aucun import automatique de recettes ou de prix Mercadona/Cookpad/CestaChef/Lavender & Macarons. L’import CSV/JSON des prix et le script terminal sont locaux et manuels. Les 100+ recettes demandées ne sont pas encore incluses.
 - Les besoins caloriques sont des estimations, pas des mesures physiologiques.
 - Les conversions entre masse, volume et unités ne sont pas inventées.
 - Les données de production doivent être saisies ou importées depuis des sources validées.
