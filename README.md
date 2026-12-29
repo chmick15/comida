@@ -16,6 +16,7 @@ La base ne contient aucun prix ou nutriment fictif. Elle initialise les réglage
 - Menus hebdomadaires avec quatre modes, exclusions alimentaires, budget, stocks et péremptions.
 - Courses déduites des stocks, formats, prix sourcés, alternatives et distinction dépense/coût consommé.
 - Import local CSV/JSON des prix Mercadona avec validation, traçabilité et déduplication, sans appel réseau.
+- Moteur local de coûts et de paniers : matching compatible, préférences produit, garde-manger, conversions, mutualisation et remplacement manuel.
 - Saisie terminal locale de produits, prix, images et recettes sourcées, avec import JSON atomique.
 - Batch cooking avec optimisation déterministe du temps et des ingrédients communs.
 - Bibliothèque d'exercices, médias locaux avec licence, kit modulaire avec disques assemblables et programmes Full Body ou Upper/Lower.
@@ -91,6 +92,12 @@ Dans `Nutrition > Courses`, utilise **Importer un fichier local CSV/JSON** pour 
 
 Voir le [guide d’import local CSV/JSON](docs/MERCADONA_IMPORT.md) pour les formats et exemples. Aucune API Mercadona non officielle ou service de scraping n’est utilisé.
 
+## Moteur local de prix des recettes
+
+Le package `app/pricing/` calcule le coût consommé, le panier nécessaire, les restes projetés et le coût par portion à partir des prix locaux sourcés et des stocks. Il mutualise les ingrédients de plusieurs recettes, gère les conditionnements, les prix expirés, les zones postales, les devises supportées et les ingrédients facultatifs. Le remplacement manuel d’un produit est disponible dans `Nutrition > Courses`.
+
+Aucun appel Mercadona non autorisé n’est effectué. Le provider est interchangeable, mais la synchronisation en direct reste explicitement indisponible sans API officielle ou autorisation écrite. Voir [docs/PRICING_ENGINE.md](docs/PRICING_ENGINE.md).
+
 ## Saisie terminal locale
 
 Le script `scripts/terminal_entry.py` permet de saisir un produit avec son existence confirmée manuellement, son prix, son format et l’URL de son image, puis d’ajouter des recettes sourcées une par une ou depuis un JSON local :
@@ -138,7 +145,7 @@ node --check app/static/app.js
 pytest
 ```
 
-Résultat de la dernière exécution dans le sandbox : **39 tests réussis**, plus des smoke tests réels du script terminal pour un produit et un import JSON de recette. Un avertissement de dépréciation du client de test Starlette reste affiché ; il ne masque pas d'échec. Les smoke tests HTTP et du wheel Python ont également été exécutés ; le wheel récent inclut `terminal_entry.py` et exclut `data/`.
+Résultat de la dernière exécution dans le sandbox : **49 tests réussis**, plus des smoke tests réels du script terminal pour un produit et un import JSON de recette. Un avertissement de dépréciation du client de test Starlette reste affiché ; il ne masque pas d'échec. Les smoke tests HTTP et du wheel Python ont également été exécutés ; le wheel récent inclut `terminal_entry.py` et `app/pricing/`, et exclut `data/`.
 
 Les tests couvrent les calculs, les API, les stocks, les menus, les courses, les programmes, les séances, le matériel, la persistance, les sauvegardes, la corruption et la restauration. Voir [docs/TESTING.md](docs/TESTING.md).
 
@@ -154,6 +161,7 @@ app/
 ├── schema.sql       schéma SQLite
 ├── domain.py        calculs déterministes
 ├── terminal_entry.py validation et écriture des saisies terminal
+├── pricing/         moteur local de coûts, matching et paniers
 ├── backups.py       sauvegardes et restauration
 └── factory.py       configuration FastAPI et sécurité
 tests/               tests unitaires et intégration
@@ -176,7 +184,7 @@ Mercadona refuse l'accès automatisé à la page fournie. Aucun scraping n'est e
 - Les illustrations WebP CC0 sont générées par IA et non relues par un coach ; les GIF CC0 du dépôt Open Exercise Animations ne sont pas relus par un coach non plus. Ils sont marqués « partiellement vérifié » et fournis comme guides visuels.
 - Les instructions initiales sont en anglais et leurs niveaux peuvent différer entre les sources ; le statut reste partiel.
 - Les 3 recettes de départ sont partiellement vérifiées, avec adaptations et ingrédients non liés ; leurs nutriments et prix ne sont pas calculés tant que les données sources correspondantes ne sont pas renseignées.
-- Aucun import automatique de recettes ou de prix Mercadona/Cookpad/CestaChef/Lavender & Macarons. L’import CSV/JSON des prix et le script terminal sont locaux et manuels. Les 100+ recettes demandées ne sont pas encore incluses.
+- Aucun import automatique de recettes ou de prix Mercadona/Cookpad/CestaChef/Lavender & Macarons. L’import CSV/JSON des prix, le script terminal et le moteur de prix sont locaux et manuels. Les 100+ recettes demandées ne sont pas encore incluses. La synchronisation Mercadona en direct et les conversions multi-devises ne sont pas disponibles.
 - Les besoins caloriques sont des estimations, pas des mesures physiologiques.
 - Les conversions entre masse, volume et unités ne sont pas inventées.
 - Les données de production doivent être saisies ou importées depuis des sources validées.

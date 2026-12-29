@@ -176,3 +176,39 @@ def test_import_rejects_empty_unknown_and_large_files(client):
     assert unknown.status_code == 422
     large = upload(client, "large.json", b" " * (2 * 1024 * 1024 + 1))
     assert large.status_code == 413
+
+
+def test_import_preserves_price_zone_and_treats_zones_as_distinct(client):
+    food = create_food(client, "Riz zone import")
+    payload = {
+        "source_url": SOURCE,
+        "consulted_on": WEEK,
+        "prices": [
+            {
+                "food": food["name"],
+                "product_name": "Riz zone import",
+                "format_qty": 1,
+                "format_unit": "kg",
+                "package_price": 2.0,
+                "postal_code": "28001",
+                "availability": "available",
+                "currency": "EUR",
+            },
+            {
+                "food": food["name"],
+                "product_name": "Riz zone import",
+                "format_qty": 1,
+                "format_unit": "kg",
+                "package_price": 2.0,
+                "postal_code": "28002",
+                "availability": "available",
+                "currency": "EUR",
+            },
+        ],
+    }
+    response = upload(client, "zones.json", json.dumps(payload).encode())
+    assert response.status_code == 200, response.text
+    assert response.json()["imported"] == 2
+    prices = client.get("/api/prices").json()
+    assert {price["postal_code"] for price in prices} == {"28001", "28002"}
+    assert all(price["availability"] == "available" for price in prices)

@@ -39,6 +39,18 @@ def init_db(path: Path) -> None:
             "image_status",
             "TEXT CHECK (image_status IS NULL OR image_status IN ('verified', 'partial', 'estimated', 'unverified', 'obsolete', 'unavailable'))",
         )
+        ensure_column(connection, "recipe_ingredients", "optional", "INTEGER NOT NULL DEFAULT 0")
+        ensure_column(connection, "nutrition_settings", "postal_code", "TEXT")
+        for column, definition in (
+            ("currency", "TEXT NOT NULL DEFAULT 'EUR'"),
+            ("postal_code", "TEXT"),
+            ("availability", "TEXT NOT NULL DEFAULT 'unknown'"),
+            ("promo_price", "REAL"),
+            ("valid_from", "TEXT"),
+            ("valid_to", "TEXT"),
+            ("external_id", "TEXT"),
+        ):
+            ensure_column(connection, "prices", column, definition)
         connection.execute("INSERT OR IGNORE INTO profile (id) VALUES (1)")
         connection.execute("INSERT OR IGNORE INTO nutrition_settings (id) VALUES (1)")
         connection.execute("INSERT OR IGNORE INTO sport_settings (id) VALUES (1)")

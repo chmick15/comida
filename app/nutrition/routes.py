@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 
 from ..dependencies import get_db
 from ..mercadona_import import MAX_IMPORT_BYTES, ImportFileTooLarge, import_mercadona_prices
+from ..pricing.engine import RecipeEngine
 from ..domain import (
     calculate_needs,
     convert_quantity,
@@ -17,6 +18,7 @@ from ..domain import (
 )
 from ..models import (
     BatchSessionIn,
+    CostRequestIn,
     FoodIn,
     LotIn,
     MenuItemIn,
@@ -25,6 +27,7 @@ from ..models import (
     MovementIn,
     NutritionSettingsIn,
     PrepareIn,
+    PreferredPriceIn,
     PriceIn,
     ProfileIn,
     RecipeIn,
@@ -121,7 +124,7 @@ def update_nutrition_settings(payload: NutritionSettingsIn, connection=Depends(g
             UPDATE nutrition_settings SET activity_factor = ?, goal = ?, calorie_adjustment_pct = ?,
               manual_calories = ?, protein_pct = ?, carbs_pct = ?, fat_pct = ?,
               manual_protein_g = ?, manual_carbs_g = ?, manual_fat_g = ?,
-              weekly_budget_min = ?, weekly_budget_max = ?, auto_deduct_stock = ?
+              weekly_budget_min = ?, weekly_budget_max = ?, auto_deduct_stock = ?, postal_code = ?
             WHERE id = 1
             """,
             (
@@ -138,6 +141,7 @@ def update_nutrition_settings(payload: NutritionSettingsIn, connection=Depends(g
                 payload.weekly_budget_min,
                 payload.weekly_budget_max,
                 int(payload.auto_deduct_stock),
+                payload.postal_code,
             ),
         )
     return get_nutrition_settings(connection)
@@ -230,6 +234,22 @@ def update_food(food_id: int, payload: FoodIn, connection=Depends(get_db)):
     return require_row(connection.execute("SELECT * FROM foods WHERE id = ?", (food_id,)).fetchone())
 
 
+@router.get("/foods/{food_id}/product-options")
+def read_product_options(food_id: int, connection=Depends(get_db)):
+    try:
+        return RecipeEngine(connection).product_options(food_id)
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
+@router.put("/foods/{food_id}/preferred-price")
+def set_preferred_price(food_id: int, payload: PreferredPriceIn, connection=Depends(get_db)):
+    try:
+        return RecipeEngine(connection).set_preferred_price(food_id, payload.price_id)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+
+
 @router.get("/recipes")
 def list_recipes(connection=Depends(get_db)):
     rows = connection.execute("SELECT id, name, category, portions, prep_minutes, difficulty, favorite, status, source_url FROM recipes ORDER BY name").fetchall()
@@ -240,6 +260,22 @@ def list_recipes(connection=Depends(get_db)):
 def read_recipe(recipe_id: int, portions: int = Query(default=1, gt=0), connection=Depends(get_db)):
     require_row(connection.execute("SELECT id FROM recipes WHERE id = ?", (recipe_id,)).fetchone())
     return recipe_details(connection, recipe_id, portions)
+
+
+@router.get("/recipes/{recipe_id}/cost")
+def read_recipe_cost(recipe_id: int, portions: int | None = Query(default=None, gt=0), connection=Depends(get_db)):
+    try:
+        return RecipeEngine(connection).recipe_cost(recipe_id, portions)
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
+@router.post("/recipes/{recipe_id}/cost")
+def calculate_recipe_cost(recipe_id: int, payload: CostRequestIn, connection=Depends(get_db)):
+    try:
+        return RecipeEngine(connection).recipe_cost(recipe_id, payload.portions, persist=True)
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
 
 
 @router.post("/recipes", status_code=201)
@@ -276,10 +312,10 @@ def create_recipe(payload: RecipeIn, connection=Depends(get_db)):
         for index, ingredient in enumerate(payload.ingredients):
             connection.execute(
                 """
-                INSERT INTO recipe_ingredients (recipe_id, food_id, name, quantity, unit, notes, position)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO recipe_ingredients (recipe_id, food_id, name, quantity, unit, notes, position, optional)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (recipe_id, ingredient.food_id, ingredient.name, ingredient.quantity, ingredient.unit, ingredient.notes, index),
+                (recipe_id, ingredient.food_id, ingredient.name, ingredient.quantity, ingredient.unit, ingredient.notes, index, int(ingredient.optional)),
             )
     return recipe_details(connection, recipe_id)
 
@@ -320,10 +356,10 @@ def update_recipe(recipe_id: int, payload: RecipeIn, connection=Depends(get_db))
         for index, ingredient in enumerate(payload.ingredients):
             connection.execute(
                 """
-                INSERT INTO recipe_ingredients (recipe_id, food_id, name, quantity, unit, notes, position)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO recipe_ingredients (recipe_id, food_id, name, quantity, unit, notes, position, optional)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (recipe_id, ingredient.food_id, ingredient.name, ingredient.quantity, ingredient.unit, ingredient.notes, index),
+                (recipe_id, ingredient.food_id, ingredient.name, ingredient.quantity, ingredient.unit, ingredient.notes, index, int(ingredient.optional)),
             )
     return recipe_details(connection, recipe_id)
 
@@ -597,7 +633,7 @@ def generate_weekly_menu(payload: MenuWeekIn, connection=Depends(get_db)):
     recipes = [recipe_details(connection, row["id"]) for row in connection.execute("SELECT id FROM recipes")]
     lots = [dict(row) for row in connection.execute("SELECT * FROM inventory_lots") if not row["expiry_date"] or row["expiry_date"] >= payload.week_start]
     food_ids = [row["id"] for row in connection.execute("SELECT id FROM foods")]
-    prices = {food_id: latest_price(connection, food_id) for food_id in food_ids}
+    prices = {food_id: latest_price(connection, food_id, date.fromisoformat(payload.week_start)) for food_id in food_ids}
     settings = get_nutrition_settings(connection)
     try:
         items = generate_menu(
@@ -687,25 +723,23 @@ def create_price(payload: PriceIn, connection=Depends(get_db)):
     food = require_row(connection.execute("SELECT * FROM foods WHERE id = ?", (payload.food_id,)).fetchone(), "Aliment introuvable")
     if payload.format_qty and payload.format_unit and convert_quantity(1, payload.format_unit, food["unit"]) is None:
         raise HTTPException(status_code=422, detail="Format de prix incompatible avec l’aliment")
-    validate_date(payload.consulted_on, "consulted_on")
+    try:
+        payload.validate_dates()
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
     with connection:
         cursor = connection.execute(
             """
             INSERT INTO prices
-              (food_id, product_name, brand, format_qty, format_unit, package_price, source_url, consulted_on, status)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+              (food_id, product_name, brand, format_qty, format_unit, package_price, source_url,
+               consulted_on, status, currency, postal_code, availability, promo_price, valid_from,
+               valid_to, external_id)
+            VALUES
+              (:food_id, :product_name, :brand, :format_qty, :format_unit, :package_price, :source_url,
+               :consulted_on, :status, :currency, :postal_code, :availability, :promo_price, :valid_from,
+               :valid_to, :external_id)
             """,
-            (
-                payload.food_id,
-                payload.product_name,
-                payload.brand,
-                payload.format_qty,
-                payload.format_unit,
-                payload.package_price,
-                payload.source_url,
-                payload.consulted_on,
-                payload.status,
-            ),
+            payload.model_dump(),
         )
     return require_row(connection.execute("SELECT * FROM prices WHERE id = ?", (cursor.lastrowid,)).fetchone())
 
@@ -734,6 +768,22 @@ async def import_mercadona_prices_route(
         raise HTTPException(status_code=422, detail=str(error)) from error
 
 
+@router.get("/shopping/optimized")
+def read_optimized_shopping(week_start: str = Query(), connection=Depends(get_db)):
+    ensure_week(connection, week_start)
+    result = RecipeEngine(connection).shopping(week_start)
+    lots = [dict(row) for row in connection.execute("SELECT * FROM inventory_lots") if not row["expiry_date"] or row["expiry_date"] >= week_start]
+    values = [estimated_lot_value(connection, lot) for lot in lots]
+    result["stock_value"] = round(sum(value for value in values if value is not None), 2) if any(value is not None for value in values) else None
+    return result
+
+
+@router.post("/shopping/lists", status_code=201)
+def create_optimized_shopping_list(week_start: str = Query(), connection=Depends(get_db)):
+    ensure_week(connection, week_start)
+    return RecipeEngine(connection).save_shopping_list(week_start)
+
+
 @router.get("/shopping")
 def read_shopping(week_start: str = Query(), connection=Depends(get_db)):
     ensure_week(connection, week_start)
@@ -748,7 +798,7 @@ def read_shopping(week_start: str = Query(), connection=Depends(get_db)):
         recipes.append(recipe_details(connection, row["recipe_id"], row["portions"]))
     lots = [dict(row) for row in connection.execute("SELECT * FROM inventory_lots") if not row["expiry_date"] or row["expiry_date"] >= week_start]
     food_ids = [row["id"] for row in connection.execute("SELECT id FROM foods")]
-    prices = {food_id: latest_price(connection, food_id) for food_id in food_ids}
+    prices = {food_id: latest_price(connection, food_id, date.fromisoformat(week_start)) for food_id in food_ids}
     result = shopping_list(recipes, lots, prices)
     values = [estimated_lot_value(connection, lot) for lot in lots]
     result["stock_value"] = round(sum(value for value in values if value is not None), 2) if any(value is not None for value in values) else None
@@ -761,8 +811,15 @@ def read_shopping(week_start: str = Query(), connection=Depends(get_db)):
         current_unit_price = price_per_kg_or_l(current) if current else None
         alternatives = []
         for row in connection.execute(
-            "SELECT * FROM prices WHERE food_id = ? AND status NOT IN ('obsolete', 'unavailable') ORDER BY consulted_on DESC, id DESC",
-            (food_id,),
+            """
+            SELECT * FROM prices
+            WHERE food_id = ? AND status NOT IN ('obsolete', 'unavailable')
+              AND availability != 'unavailable'
+              AND (valid_from IS NULL OR valid_from <= ?)
+              AND (valid_to IS NULL OR valid_to >= ?)
+            ORDER BY consulted_on DESC, id DESC
+            """,
+            (food_id, week_start, week_start),
         ):
             candidate = dict(row)
             if current and candidate["id"] == current["id"]:

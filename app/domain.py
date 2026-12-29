@@ -87,13 +87,18 @@ def calculate_needs(profile: dict, settings: dict, today: date | None = None) ->
     }
 
 
-def latest_price(connection: sqlite3.Connection, food_id: int) -> dict | None:
+def latest_price(connection: sqlite3.Connection, food_id: int, on_date: date | None = None) -> dict | None:
+    reference = (on_date or date.today()).isoformat()
     row = connection.execute(
         """
-        SELECT * FROM prices WHERE food_id = ? AND status NOT IN ('obsolete', 'unavailable')
+        SELECT * FROM prices
+        WHERE food_id = ? AND status NOT IN ('obsolete', 'unavailable')
+          AND availability != 'unavailable'
+          AND (valid_from IS NULL OR valid_from <= ?)
+          AND (valid_to IS NULL OR valid_to >= ?)
         ORDER BY consulted_on DESC, id DESC LIMIT 1
         """,
-        (food_id,),
+        (food_id, reference, reference),
     ).fetchone()
     return dict(row) if row else None
 
@@ -114,26 +119,31 @@ def food_nutrition(food: dict, quantity: float, unit: str) -> dict | None:
     return {key: value * factor for key, value in values.items()}
 
 
+def current_package_price(price: dict) -> float:
+    return price["promo_price"] if price.get("promo_price") is not None else price["package_price"]
+
+
 def price_cost(price: dict | None, quantity: float, unit: str) -> float | None:
     if not price or not price.get("format_qty"):
         return None
     converted = convert_quantity(quantity, unit, price["format_unit"])
     if converted is None:
         return None
-    return price["package_price"] * converted / price["format_qty"]
+    return current_package_price(price) * converted / price["format_qty"]
 
 
 def price_per_kg_or_l(price: dict) -> float | None:
     if not price.get("format_qty") or not price.get("format_unit"):
         return None
+    package_price = current_package_price(price)
     if price["format_unit"] == "kg":
-        return price["package_price"] / price["format_qty"]
+        return package_price / price["format_qty"]
     if price["format_unit"] == "l":
-        return price["package_price"] / price["format_qty"]
+        return package_price / price["format_qty"]
     if price["format_unit"] == "g":
-        return price["package_price"] / (price["format_qty"] / 1000)
+        return package_price / (price["format_qty"] / 1000)
     if price["format_unit"] == "ml":
-        return price["package_price"] / (price["format_qty"] / 1000)
+        return package_price / (price["format_qty"] / 1000)
     return None
 
 

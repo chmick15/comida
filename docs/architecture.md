@@ -34,6 +34,7 @@ app/
 ├── content_seed.py     imports additifs et idempotents du contenu
 ├── mercadona_import.py import local CSV/JSON des prix, sans appel réseau
 ├── terminal_entry.py   validation et écriture des saisies terminal
+├── pricing/            moteur local de coûts, matching et paniers
 ├── schema.sql          tables et contraintes
 ├── models.py           validation Pydantic
 ├── domain.py           calculs et algorithmes déterministes
@@ -56,6 +57,8 @@ Les tables Sport sont `sport_equipment` (avec `assembly_kinds` pour les élémen
 Les tables transverses sont `sources`, `app_meta` et `backups`. Les clés étrangères et les contraintes `CHECK` protègent les unités, statuts, quantités et plages de valeurs. Les champs `image_*` de `foods` conservent l’URL, la source, la licence, la date et le statut d’une image sans téléchargement automatique.
 
 Le script `scripts/terminal_entry.py` utilise les mêmes validations que les API pour les produits, prix et recettes. Les imports JSON de recettes sont validés avant une transaction unique et refusent les ingrédients exclus.
+
+`app/pricing/` isole le moteur de prix du frontend. Les tables `foods`, `inventory_lots`, `stock_movements` et `prices` sont réutilisées ; les tables `product_ingredient_matches`, `user_product_preferences`, `price_calculations`, `shopping_lists` et `shopping_list_items` ajoutent les sélections, préférences, traces de calcul et paniers. Le provider local ne fait aucun appel réseau et la synchronisation Mercadona en direct est explicitement indisponible.
 
 ## Calculs
 

@@ -8,7 +8,7 @@ node --check app/static/app.js
 pytest
 ```
 
-Dernière exécution dans le sandbox : **39 tests réussis**, plus des smoke tests réels du script terminal pour la saisie d’un produit avec prix/image et l’import JSON d’une recette. Les smoke tests HTTP et du wheel Python ont également été exécutés ; le wheel récent inclut `terminal_entry.py` et exclut `data/`.
+Dernière exécution dans le sandbox : **49 tests réussis**, plus des smoke tests réels du script terminal pour la saisie d’un produit avec prix/image et l’import JSON d’une recette. Les smoke tests HTTP et du wheel Python ont également été exécutés ; le wheel récent inclut `terminal_entry.py` et `app/pricing/`, et exclut `data/`.
 
 Un avertissement de dépréciation concerne l'utilisation de `httpx` par `starlette.testclient`. Il ne correspond pas à un échec fonctionnel.
 
@@ -27,6 +27,7 @@ Un avertissement de dépréciation concerne l'utilisation de `httpx` par `starle
 - courses, prix et batch cooking ;
 - import local CSV/JSON Mercadona : alias, validation atomique, unités, doublons, fichiers invalides et totaux de courses ;
 - saisie terminal : produit non confirmé sans prix, prix et image persistés, doublons, unités incompatibles, recettes sourcées, exclusions et rollback d’un lot JSON ;
+- moteur de prix : matching exact et incompatible, alternatives, remplacement manuel, stocks partiels/suffisants, produits à l’unité, options facultatives, mutualisation, prix expirés/indisponibles, devises, zones postales, persistance et synchronisation indisponible ;
 - bibliothèque de 24 exercices et 45 médias dont 8 GIF CC0 ;
 - 3 recettes sourcées avec adaptations, absence de nutriments/prix inventés et falafel exclu pour étiquettes non vérifiées ;
 - programme de départ de 12 semaines, GIF obligatoires, charges externes `null` et progression avec semaine de récupération ;
