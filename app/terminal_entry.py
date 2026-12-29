@@ -75,6 +75,10 @@ def _validate_price(connection: sqlite3.Connection, food, data: dict) -> PriceIn
     if price.format_qty is None or price.format_unit is None:
         raise EntryError("Le format et son unité sont requis")
     _iso_date(price.consulted_on, "consulted_on")
+    try:
+        price.validate_dates()
+    except ValueError as error:
+        raise EntryError(str(error)) from error
     if convert_quantity(1, price.format_unit, food["unit"]) is None:
         raise EntryError(f"Format {price.format_unit} incompatible avec l’unité {food['unit']} de l’aliment")
     return price
@@ -215,8 +219,8 @@ def _insert_recipe(connection: sqlite3.Connection, payload: RecipeIn) -> int:
     for position, ingredient in enumerate(payload.ingredients):
         connection.execute(
             """
-            INSERT INTO recipe_ingredients (recipe_id, food_id, name, quantity, unit, notes, position)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO recipe_ingredients (recipe_id, food_id, name, quantity, unit, notes, position, optional)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 recipe_id,
@@ -226,6 +230,7 @@ def _insert_recipe(connection: sqlite3.Connection, payload: RecipeIn) -> int:
                 ingredient.unit,
                 ingredient.notes,
                 position,
+                int(ingredient.optional),
             ),
         )
     return recipe_id

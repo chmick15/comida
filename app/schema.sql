@@ -26,7 +26,8 @@ CREATE TABLE IF NOT EXISTS nutrition_settings (
   manual_fat_g REAL CHECK (manual_fat_g IS NULL OR manual_fat_g >= 0),
   weekly_budget_min REAL NOT NULL DEFAULT 40 CHECK (weekly_budget_min >= 0),
   weekly_budget_max REAL NOT NULL DEFAULT 45 CHECK (weekly_budget_max >= weekly_budget_min),
-  auto_deduct_stock INTEGER NOT NULL DEFAULT 1 CHECK (auto_deduct_stock IN (0, 1))
+  auto_deduct_stock INTEGER NOT NULL DEFAULT 1 CHECK (auto_deduct_stock IN (0, 1)),
+  postal_code TEXT
 );
 
 CREATE TABLE IF NOT EXISTS sport_settings (
@@ -111,7 +112,8 @@ CREATE TABLE IF NOT EXISTS recipe_ingredients (
   quantity REAL NOT NULL CHECK (quantity > 0),
   unit TEXT NOT NULL CHECK (unit IN ('g', 'kg', 'ml', 'l', 'unit')),
   notes TEXT,
-  position INTEGER NOT NULL DEFAULT 0
+  position INTEGER NOT NULL DEFAULT 0,
+  optional INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS recipe_history (
@@ -185,7 +187,73 @@ CREATE TABLE IF NOT EXISTS prices (
   source_url TEXT NOT NULL,
   consulted_on TEXT NOT NULL,
   status TEXT NOT NULL CHECK (status IN ('verified', 'partial', 'estimated', 'unverified', 'obsolete', 'unavailable')),
+  currency TEXT NOT NULL DEFAULT 'EUR',
+  postal_code TEXT,
+  availability TEXT NOT NULL DEFAULT 'unknown' CHECK (availability IN ('available', 'unavailable', 'unknown')),
+  promo_price REAL CHECK (promo_price IS NULL OR promo_price >= 0),
+  valid_from TEXT,
+  valid_to TEXT,
+  external_id TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS product_ingredient_matches (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  food_id INTEGER NOT NULL REFERENCES foods(id) ON DELETE CASCADE,
+  price_id INTEGER NOT NULL REFERENCES prices(id) ON DELETE CASCADE,
+  compatibility REAL NOT NULL DEFAULT 1 CHECK (compatibility BETWEEN 0 AND 1),
+  selection TEXT NOT NULL DEFAULT 'auto' CHECK (selection IN ('auto', 'manual', 'rejected')),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (food_id, price_id)
+);
+
+CREATE TABLE IF NOT EXISTS user_product_preferences (
+  food_id INTEGER PRIMARY KEY REFERENCES foods(id) ON DELETE CASCADE,
+  preferred_price_id INTEGER REFERENCES prices(id) ON DELETE SET NULL,
+  preferred_brand TEXT,
+  postal_code TEXT,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS price_calculations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  recipe_id INTEGER REFERENCES recipes(id) ON DELETE CASCADE,
+  portions INTEGER NOT NULL,
+  food_id INTEGER REFERENCES foods(id) ON DELETE CASCADE,
+  price_id INTEGER REFERENCES prices(id) ON DELETE SET NULL,
+  unit TEXT NOT NULL,
+  needed_qty REAL NOT NULL,
+  stock_qty REAL NOT NULL,
+  to_buy_qty REAL NOT NULL,
+  packages INTEGER,
+  consumed_cost REAL,
+  basket_cost REAL,
+  remaining_qty REAL,
+  calculated_on TEXT NOT NULL,
+  payload TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS shopping_lists (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  week_start TEXT NOT NULL,
+  total_cost REAL,
+  status TEXT NOT NULL DEFAULT 'draft',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS shopping_list_items (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  list_id INTEGER NOT NULL REFERENCES shopping_lists(id) ON DELETE CASCADE,
+  food_id INTEGER REFERENCES foods(id) ON DELETE SET NULL,
+  price_id INTEGER REFERENCES prices(id) ON DELETE SET NULL,
+  name TEXT NOT NULL,
+  unit TEXT NOT NULL,
+  needed_qty REAL NOT NULL,
+  stock_qty REAL NOT NULL,
+  to_buy_qty REAL NOT NULL,
+  packages INTEGER,
+  estimated_cost REAL,
+  checked INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS shopping_checks (

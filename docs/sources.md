@@ -18,6 +18,13 @@ Contrôles documentaires effectués le 28 décembre 2026. Chaque enregistrement 
 - Le script terminal local (`docs/TERMINAL_ENTRY.md`) ne consulte aucune page : l’utilisateur confirme lui-même l’existence des produits et saisit les recettes avec leur URL et leur date. Les 100+ recettes ne sont pas incluses et ne doivent pas être présentées comme vérifiées avant cette saisie.
 - Les URL d’images saisies via le terminal sont conservées avec leur source, leur licence et leur statut. Elles ne sont pas téléchargées automatiquement ; une licence est requise pour les statuts `verified` ou `partial`.
 
+## Moteur de prix et sources de données
+
+- Aucune API publique officielle Mercadona n’a été identifiée. Les conditions de [Mercadona](https://info.mercadona.es/en/terms-and-conditions) restreignent la copie/réutilisation sans autorisation écrite ; les pages et endpoints automatisés ne sont pas contournés.
+- Les endpoints non officiels, les scrapers et les services tiers de prix ne sont pas intégrés. Les datasets Zenodo ne sont pas utilisés sans licence et conditions clairement vérifiables.
+- [Open Food Facts](https://world.openfoodfacts.org/data) et [Open Prices](https://github.com/openfoodfacts/open-prices/blob/main/API.md) sont des alternatives potentielles sous ODbL/DbCL avec attribution, share-alike, limites de débit et exports. Ils ne sont pas connectés dans le moteur local actuel ; leur couverture Mercadona et leurs obligations restent à valider.
+- Le moteur utilise uniquement les prix locaux saisis ou importés avec source, date, devise, zone, disponibilité, promotion et validité. Voir [PRICING_ENGINE.md](PRICING_ENGINE.md).
+
 ## Exercices et médias
 
 - `yuhonas/free-exercise-db` : données JSON sous **Unlicense**. Le README exclut explicitement les images du domaine public ; elles ne sont pas importées.

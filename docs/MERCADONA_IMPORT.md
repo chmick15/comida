@@ -21,6 +21,8 @@ Chaque ligne doit contenir :
 
 Le marque (`brand`) est facultatif. Les valeurs de la ligne sont prioritaires sur les valeurs par défaut du formulaire ou du JSON. Les unités du format doivent être convertibles vers l’unité de l’aliment ; aucune conversion masse/volume ou unité/gramme n’est inventée.
 
+Les champs optionnels `currency`, `postal_code`, `availability`, `promo_price`, `valid_from`, `valid_to` et `external_id` sont également acceptés, avec les alias français correspondants. Les prix d’une autre zone postale sont conservés séparément et ne sont pas mélangés dans le moteur.
+
 ## Exemple CSV
 
 Les valeurs ci-dessous illustrent uniquement le format ; ce ne sont pas des prix Mercadona vérifiés.
@@ -70,4 +72,4 @@ Le budget hebdomadaire reste configurable dans les paramètres Nutrition, avec l
 
 Le endpoint `POST /api/imports/mercadona/prices` attend un upload multipart avec le champ `file` et les champs facultatifs `source_url`, `consulted_on` et `status`. Il ne contient aucune logique d’appel sortant.
 
-Pour une saisie interactive produit par produit, avec confirmation manuelle de l’existence et URL d’image, voir [TERMINAL_ENTRY.md](TERMINAL_ENTRY.md).
+Pour une saisie interactive produit par produit, avec confirmation manuelle de l’existence et URL d’image, voir [TERMINAL_ENTRY.md](TERMINAL_ENTRY.md). Pour les calculs et la sélection des produits, voir [PRICING_ENGINE.md](PRICING_ENGINE.md).

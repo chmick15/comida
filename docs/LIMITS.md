@@ -13,6 +13,8 @@
 - Les conversions d'unités sont limitées aux familles masse, volume et unités identiques.
 - Les accessoires non pesés sont exclus du total et des charges calculées ; seules les charges démontrables à partir des éléments renseignés sont proposées.
 - Les prix sont saisis manuellement avec source, format et date. Aucun prix inconnu n'est remplacé par une estimation silencieuse.
+- Le moteur de prix est local et ne synchronise pas Mercadona en direct. Seules les conversions masse/volume/unités identiques et les prix EUR sont calculés ; les autres devises et conversions sont signalées comme indisponibles.
+- Open Food Facts/Open Prices n’est pas connecté : son utilisation exige de valider la couverture, l’attribution, le share-alike et les limites d’API.
 - Le programme de départ est une proposition débutante, pas une prescription médicale. Il faut configurer le kit avant les séries avec haltères et adapter les charges à l'exécution et à la récupération.
 - Les programmes ne garantissent pas un résultat physique à une date donnée. L'adaptation automatique à la fatigue et aux courbatures reste à approfondir ; la progression rule-based existante ne remplace pas un avis professionnel.
 

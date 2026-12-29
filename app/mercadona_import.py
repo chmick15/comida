@@ -38,6 +38,18 @@ FIELD_ALIASES = {
     "date": "consulted_on",
     "status": "status",
     "statut": "status",
+    "currency": "currency",
+    "devise": "currency",
+    "postal_code": "postal_code",
+    "code_postal": "postal_code",
+    "availability": "availability",
+    "disponibilite": "availability",
+    "promo_price": "promo_price",
+    "prix_promo": "promo_price",
+    "valid_from": "valid_from",
+    "valid_to": "valid_to",
+    "valid_until": "valid_to",
+    "external_id": "external_id",
 }
 
 
@@ -144,7 +156,15 @@ def _prepare_prices(connection: sqlite3.Connection, rows: list[dict], defaults: 
                 source_url=value("source_url"),
                 consulted_on=value("consulted_on"),
                 status=value("status") or "partial",
+                currency=value("currency") or "EUR",
+                postal_code=value("postal_code"),
+                availability=value("availability") or "unknown",
+                promo_price=value("promo_price"),
+                valid_from=value("valid_from"),
+                valid_to=value("valid_to"),
+                external_id=value("external_id"),
             )
+            price.validate_dates()
         except (ValidationError, TypeError, ValueError) as error:
             raise ValueError(f"Entrée {index} : {error}") from error
         if price.format_qty is None or price.format_unit is None:
@@ -189,23 +209,19 @@ def import_mercadona_prices(
     duplicates = 0
     with connection:
         for food, price in prepared:
+            values = price.model_dump()
             duplicate = connection.execute(
                 """
                 SELECT id FROM prices
-                WHERE food_id = ? AND product_name = ? AND brand IS ? AND format_qty = ? AND format_unit = ?
-                  AND package_price = ? AND source_url = ? AND consulted_on = ? AND status = ?
+                WHERE food_id = :food_id AND product_name = :product_name AND brand IS :brand
+                  AND format_qty = :format_qty AND format_unit = :format_unit
+                  AND package_price = :package_price AND source_url = :source_url
+                  AND consulted_on = :consulted_on AND status = :status AND currency = :currency
+                  AND postal_code IS :postal_code AND availability = :availability
+                  AND promo_price IS :promo_price AND valid_from IS :valid_from
+                  AND valid_to IS :valid_to AND external_id IS :external_id
                 """,
-                (
-                    food["id"],
-                    price.product_name,
-                    price.brand,
-                    price.format_qty,
-                    price.format_unit,
-                    price.package_price,
-                    price.source_url,
-                    price.consulted_on,
-                    price.status,
-                ),
+                values,
             ).fetchone()
             if duplicate:
                 duplicates += 1
@@ -214,20 +230,14 @@ def import_mercadona_prices(
                 """
                 INSERT INTO prices
                   (food_id, product_name, brand, format_qty, format_unit, package_price,
-                   source_url, consulted_on, status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   source_url, consulted_on, status, currency, postal_code, availability,
+                   promo_price, valid_from, valid_to, external_id)
+                VALUES
+                  (:food_id, :product_name, :brand, :format_qty, :format_unit, :package_price,
+                   :source_url, :consulted_on, :status, :currency, :postal_code, :availability,
+                   :promo_price, :valid_from, :valid_to, :external_id)
                 """,
-                (
-                    food["id"],
-                    price.product_name,
-                    price.brand,
-                    price.format_qty,
-                    price.format_unit,
-                    price.package_price,
-                    price.source_url,
-                    price.consulted_on,
-                    price.status,
-                ),
+                values,
             )
             inserted.append(dict(connection.execute("SELECT * FROM prices WHERE id = ?", (cursor.lastrowid,)).fetchone()))
     return {"imported": len(inserted), "duplicates": duplicates, "prices": inserted}

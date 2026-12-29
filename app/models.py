@@ -44,6 +44,7 @@ class NutritionSettingsIn(ComidaModel):
     weekly_budget_min: float = Field(default=40, ge=0)
     weekly_budget_max: float = Field(default=45, ge=0)
     auto_deduct_stock: bool = True
+    postal_code: str | None = None
 
     def validate(self) -> None:
         if self.weekly_budget_max < self.weekly_budget_min:
@@ -109,6 +110,7 @@ class IngredientIn(ComidaModel):
     unit: Unit
     notes: str | None = None
     position: int = 0
+    optional: bool = False
 
 
 class RecipeIn(ComidaModel):
@@ -183,6 +185,37 @@ class PriceIn(ComidaModel):
     source_url: str = Field(min_length=1)
     consulted_on: str
     status: Status
+    currency: str = Field(default="EUR", min_length=3, max_length=3)
+    postal_code: str | None = None
+    availability: Literal["available", "unavailable", "unknown"] = "unknown"
+    promo_price: float | None = Field(default=None, ge=0)
+    valid_from: str | None = None
+    valid_to: str | None = None
+    external_id: str | None = None
+
+    @field_validator("currency")
+    @classmethod
+    def normalize_currency(cls, value: str) -> str:
+        return value.upper()
+
+    def validate_dates(self) -> None:
+        for field in ("consulted_on", "valid_from", "valid_to"):
+            value = getattr(self, field)
+            if value is not None:
+                try:
+                    date.fromisoformat(value)
+                except ValueError as error:
+                    raise ValueError(f"{field} doit être une date ISO") from error
+        if self.valid_from and self.valid_to and self.valid_from > self.valid_to:
+            raise ValueError("valid_from doit précéder valid_to")
+
+
+class PreferredPriceIn(ComidaModel):
+    price_id: int | None = None
+
+
+class CostRequestIn(ComidaModel):
+    portions: int | None = Field(default=None, gt=0)
 
 
 class BatchSessionIn(ComidaModel):
